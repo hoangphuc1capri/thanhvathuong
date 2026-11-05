@@ -73,7 +73,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* Date & Event Subtitle */}
-      <div className="mt-4 mb-8">
+      <div className="mt-4 mb-5">
         <p className="text-xs sm:text-sm font-serif tracking-[0.25em] text-[#6B635B] uppercase">
           {isBride ? 'Thứ Bảy, 12 Tháng 12 Năm 2026' : 'Chủ Nhật, 13 Tháng 12 Năm 2026'}
         </p>
@@ -81,6 +81,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {isBride ? '✦ Tư Gia Nhà Gái — Tà Hine, Lâm Đồng ✦' : '✦ Nhà Hàng Hoa Viên Ngọc Bích — Khánh Hòa ✦'}
         </p>
       </div>
+
+      {/* Romantic Wedding Quote */}
+      <p className="font-serif italic text-[#524B45] text-sm sm:text-base max-w-lg mx-auto my-5 px-4 leading-relaxed">
+        “Tình yêu không phải là tìm một ai đó hoàn hảo, mà là học cách nhìn thấy những điều tuyệt vời nơi một con người chưa hoàn hảo.”
+      </p>
 
       {/* Main Arch Hero Photo Frame */}
       <div className="relative max-w-sm sm:max-w-md mx-auto my-8">
