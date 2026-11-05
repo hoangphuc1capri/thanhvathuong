@@ -255,133 +255,176 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
               </svg>
 
               {/* REAL ORGANIC WAX SEAL WITH DELICATE BOTANICAL FLOWER SPRIG */}
-              {/* Perfectly centered on the triangle tip: left: 50%, top: 100% */}
+              {/* Perfectly centered on triangle tip: strictly fixed with inline transform to guarantee no override */}
               <div 
-                className={`absolute left-1/2 top-full -translate-x-1/2 -translate-y-1/2 flex items-center justify-center transition-all duration-300 pointer-events-auto ${
-                  !isOpen ? 'wax-seal-pulse hover:scale-105' : 'opacity-0 scale-75'
-                }`}
-                style={{ width: '110px', height: '110px' }}
+                className="absolute pointer-events-auto"
+                style={{
+                  left: '50%',
+                  top: '100%',
+                  transform: 'translate(-50%, -50%)',
+                  zIndex: 50
+                }}
+                onClick={handleTriggerOpen}
                 title="Chạm để mở thiệp cưới"
               >
-                {/* Delicate Dried Flower / Botanical Twig Sprig (Nhành hoa/lá nhỏ kẹp dưới sáp thật) */}
-                <svg 
-                  viewBox="0 0 100 100" 
-                  className="absolute inset-0 w-full h-full pointer-events-none z-0 transform -rotate-12 filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)]"
-                >
-                  {/* Stem */}
-                  <path 
-                    d="M 18,88 Q 42,52 74,12" 
-                    stroke="#6D5E4A" 
-                    strokeWidth="1.6" 
-                    strokeLinecap="round" 
-                    fill="none" 
-                  />
-                  {/* Side branch */}
-                  <path 
-                    d="M 40,55 Q 26,45 20,38" 
-                    stroke="#6D5E4A" 
-                    strokeWidth="1.2" 
-                    strokeLinecap="round" 
-                    fill="none" 
-                  />
-                  <path 
-                    d="M 54,36 Q 66,28 72,20" 
-                    stroke="#6D5E4A" 
-                    strokeWidth="1.2" 
-                    strokeLinecap="round" 
-                    fill="none" 
-                  />
-
-                  {/* Eucalyptus / Olive Leaves (Xanh rêu olive) */}
-                  <path d="M 38,58 Q 24,56 26,46 Q 36,48 38,58 Z" fill="#5F7354" />
-                  <path d="M 45,48 Q 58,40 60,48 Q 52,56 45,48 Z" fill="#758B68" />
-                  <path d="M 56,33 Q 48,22 54,16 Q 62,24 56,33 Z" fill="#5F7354" />
-
-                  {/* Delicate white dried baby's breath blossoms (Hoa baby nhỏ trắng kem) */}
-                  <circle cx="18" cy="36" r="3.2" fill="#FFFDF8" stroke="#D1C4B0" strokeWidth="0.5" />
-                  <circle cx="19" cy="35" r="1.5" fill="#F4E8D6" />
+                {/* Inner Scaling Container (Scales without moving origin) */}
+                <div className={`relative flex items-center justify-center cursor-pointer transition-opacity duration-300 ${!isOpen ? 'wax-seal-scale' : 'opacity-0 scale-75'}`}>
                   
-                  <circle cx="28" cy="42" r="2.6" fill="#FFFDF8" stroke="#D1C4B0" strokeWidth="0.5" />
-                  
-                  <circle cx="74" cy="18" r="3.2" fill="#FFFDF8" stroke="#D1C4B0" strokeWidth="0.5" />
-                  <circle cx="75" cy="17" r="1.5" fill="#F4E8D6" />
-
-                  <circle cx="68" cy="10" r="2.8" fill="#FFFDF8" stroke="#D1C4B0" strokeWidth="0.5" />
-                  <circle cx="78" cy="25" r="2.4" fill="#FAF6EE" stroke="#D1C4B0" strokeWidth="0.5" />
-                </svg>
-
-                {/* Real Organic Wax Seal Puddle (Sáp thật dập nổi lượn sóng) */}
-                <svg 
-                  viewBox="0 0 100 100" 
-                  className="w-16 h-16 sm:w-20 sm:h-20 relative z-10 filter drop-shadow-[0_8px_16px_rgba(75,15,25,0.55)] cursor-pointer"
-                >
-                  <defs>
-                    {/* Rich Burgundy Wax Gradient */}
-                    <radialGradient id="realWaxGrad" cx="35%" cy="30%" r="70%">
-                      <stop offset="0%" stopColor="#A6263B" />
-                      <stop offset="30%" stopColor="#871A2C" />
-                      <stop offset="65%" stopColor="#63101E" />
-                      <stop offset="100%" stopColor="#400812" />
-                    </radialGradient>
-                    
-                    {/* Inner Pressed Basin */}
-                    <radialGradient id="basinGrad" cx="45%" cy="45%" r="55%">
-                      <stop offset="0%" stopColor="#590C19" />
-                      <stop offset="65%" stopColor="#751626" />
-                      <stop offset="100%" stopColor="#3D0610" />
-                    </radialGradient>
-                    
-                    {/* Gold Engraved Stamp Character */}
-                    <linearGradient id="goldTextGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#FFF2BF" />
-                      <stop offset="45%" stopColor="#DEAC42" />
-                      <stop offset="100%" stopColor="#FFECA8" />
-                    </linearGradient>
-                  </defs>
-
-                  {/* Organic Melted Wax Outer Rim (Wavy natural melted puddle) */}
-                  <path 
-                    d="M 50,6 
-                       C 64,5 74,13 82,20 
-                       C 91,28 97,38 96,50 
-                       C 95,64 88,74 81,83 
-                       C 72,92 59,96 47,95 
-                       C 33,94 22,89 14,79 
-                       C 6,68 4,55 7,42 
-                       C 10,29 19,17 30,11 
-                       C 39,6 44,6 50,6 Z" 
-                    fill="url(#realWaxGrad)" 
-                  />
-
-                  {/* 3D Wax Ridge Highlight */}
-                  <path 
-                    d="M 28,15 C 38,9 52,9 66,13 C 76,17 84,26 88,36" 
-                    fill="none" 
-                    stroke="#FF8A9C" 
-                    strokeWidth="2" 
-                    strokeLinecap="round" 
-                    strokeOpacity="0.45" 
-                  />
-
-                  {/* Pressed Inner Stamp Basin */}
-                  <circle cx="50" cy="51" r="27" fill="url(#basinGrad)" stroke="#30040B" strokeWidth="1.2" />
-                  <circle cx="50" cy="51" r="26" fill="none" stroke="#A8283D" strokeWidth="0.8" strokeOpacity="0.5" />
-
-                  {/* Golden Embossed '囍' Double Happiness Character */}
-                  <text 
-                    x="50" 
-                    y="59" 
-                    textAnchor="middle" 
-                    fontFamily="'Playfair Display', 'Times New Roman', serif" 
-                    fontSize="25" 
-                    fontWeight="bold" 
-                    fill="url(#goldTextGrad)" 
-                    style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.85))' }}
+                  {/* Botanical Sprig (Extended across seal, completely transparent background) */}
+                  <svg 
+                    viewBox="0 0 160 160" 
+                    className="absolute pointer-events-none"
+                    style={{
+                      width: '140px',
+                      height: '140px',
+                      left: '50%',
+                      top: '50%',
+                      transform: 'translate(-50%, -50%) rotate(-25deg)',
+                      zIndex: 1,
+                      overflow: 'visible'
+                    }}
                   >
-                    囍
-                  </text>
-                </svg>
+                    {/* Main curved branch */}
+                    <path 
+                      d="M 25,145 Q 65,85 135,18" 
+                      stroke="#5E4E38" 
+                      strokeWidth="2.2" 
+                      strokeLinecap="round" 
+                      fill="none" 
+                    />
+                    {/* Secondary upper branch */}
+                    <path 
+                      d="M 95,55 Q 120,44 140,28" 
+                      stroke="#5E4E38" 
+                      strokeWidth="1.6" 
+                      strokeLinecap="round" 
+                      fill="none" 
+                    />
+                    {/* Secondary lower branch */}
+                    <path 
+                      d="M 60,95 Q 38,88 24,78" 
+                      stroke="#5E4E38" 
+                      strokeWidth="1.6" 
+                      strokeLinecap="round" 
+                      fill="none" 
+                    />
 
+                    {/* Lush Eucalyptus / Olive leaves */}
+                    {/* Top leaf cluster */}
+                    <path d="M 135,18 Q 155,14 148,28 Q 138,32 135,18 Z" fill="#526A47" />
+                    <path d="M 125,32 Q 142,38 132,50 Q 120,46 125,32 Z" fill="#6E8A63" />
+                    <path d="M 108,46 Q 126,52 118,62 Q 106,56 108,46 Z" fill="#526A47" />
+                    
+                    {/* Bottom leaf cluster */}
+                    <path d="M 54,102 Q 36,108 42,120 Q 52,114 54,102 Z" fill="#6E8A63" />
+                    <path d="M 38,86 Q 18,80 22,68 Q 34,74 38,86 Z" fill="#526A47" />
+
+                    {/* Delicate 5-petal white baby's breath blossoms */}
+                    {/* Top cluster */}
+                    <g transform="translate(142, 22)">
+                      <circle cx="0" cy="-3" r="2.2" fill="#FFFDF8" />
+                      <circle cx="3" cy="-1" r="2.2" fill="#FFFDF8" />
+                      <circle cx="2" cy="3" r="2.2" fill="#FFFDF8" />
+                      <circle cx="-2" cy="3" r="2.2" fill="#FFFDF8" />
+                      <circle cx="-3" cy="-1" r="2.2" fill="#FFFDF8" />
+                      <circle cx="0" cy="0" r="1.4" fill="#D9A84E" />
+                    </g>
+                    <g transform="translate(128, 48)">
+                      <circle cx="0" cy="-2.5" r="1.8" fill="#FFFDF8" />
+                      <circle cx="2.5" cy="-1" r="1.8" fill="#FFFDF8" />
+                      <circle cx="1.8" cy="2.5" r="1.8" fill="#FFFDF8" />
+                      <circle cx="-1.8" cy="2.5" r="1.8" fill="#FFFDF8" />
+                      <circle cx="-2.5" cy="-1" r="1.8" fill="#FFFDF8" />
+                      <circle cx="0" cy="0" r="1.1" fill="#D9A84E" />
+                    </g>
+
+                    {/* Bottom cluster */}
+                    <g transform="translate(24, 76)">
+                      <circle cx="0" cy="-2.5" r="1.8" fill="#FFFDF8" />
+                      <circle cx="2.5" cy="-1" r="1.8" fill="#FFFDF8" />
+                      <circle cx="1.8" cy="2.5" r="1.8" fill="#FFFDF8" />
+                      <circle cx="-1.8" cy="2.5" r="1.8" fill="#FFFDF8" />
+                      <circle cx="-2.5" cy="-1" r="1.8" fill="#FFFDF8" />
+                      <circle cx="0" cy="0" r="1.1" fill="#D9A84E" />
+                    </g>
+                  </svg>
+
+                  {/* Real Melted Wax Seal (Organic wavy edges, specular shine, gold 囍) */}
+                  <svg 
+                    viewBox="0 0 100 100" 
+                    className="relative cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                    style={{
+                      width: '74px',
+                      height: '74px',
+                      zIndex: 2,
+                      filter: 'drop-shadow(0 6px 14px rgba(60, 10, 20, 0.55))'
+                    }}
+                  >
+                    <defs>
+                      <radialGradient id="pureWaxGrad" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stopColor="#A8283D" />
+                        <stop offset="30%" stopColor="#871A2C" />
+                        <stop offset="68%" stopColor="#63101E" />
+                        <stop offset="100%" stopColor="#3F0712" />
+                      </radialGradient>
+                      
+                      <radialGradient id="pureBasinGrad" cx="45%" cy="45%" r="55%">
+                        <stop offset="0%" stopColor="#590C19" />
+                        <stop offset="65%" stopColor="#751626" />
+                        <stop offset="100%" stopColor="#3B050F" />
+                      </radialGradient>
+                      
+                      <linearGradient id="pureGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#FFF2BF" />
+                        <stop offset="45%" stopColor="#DEAC42" />
+                        <stop offset="100%" stopColor="#FFECA8" />
+                      </linearGradient>
+                    </defs>
+
+                    {/* Organic Melted Wax Outer Puddle */}
+                    <path 
+                      d="M 50,6 
+                         C 64,5 74,13 82,20 
+                         C 91,28 97,38 96,50 
+                         C 95,64 88,74 81,83 
+                         C 72,92 59,96 47,95 
+                         C 33,94 22,89 14,79 
+                         C 6,68 4,55 7,42 
+                         C 10,29 19,17 30,11 
+                         C 39,6 44,6 50,6 Z" 
+                      fill="url(#pureWaxGrad)" 
+                    />
+
+                    {/* Specular Wax Highlight */}
+                    <path 
+                      d="M 28,15 C 38,9 52,9 66,13 C 76,17 84,26 88,36" 
+                      fill="none" 
+                      stroke="#FF8A9C" 
+                      strokeWidth="2.2" 
+                      strokeLinecap="round" 
+                      strokeOpacity="0.45" 
+                    />
+
+                    {/* Pressed Basin Ring */}
+                    <circle cx="50" cy="51" r="27" fill="url(#pureBasinGrad)" stroke="#30040B" strokeWidth="1.2" />
+                    <circle cx="50" cy="51" r="26" fill="none" stroke="#A8283D" strokeWidth="0.8" strokeOpacity="0.5" />
+
+                    {/* Golden Embossed '囍' Double Happiness Character */}
+                    <text 
+                      x="50" 
+                      y="59" 
+                      textAnchor="middle" 
+                      fontFamily="'Playfair Display', 'Times New Roman', serif" 
+                      fontSize="25" 
+                      fontWeight="bold" 
+                      fill="url(#pureGoldGrad)" 
+                      style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.85))' }}
+                    >
+                      囍
+                    </text>
+                  </svg>
+
+                </div>
               </div>
             </div>
 

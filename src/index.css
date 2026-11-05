@@ -23,20 +23,18 @@
   background-position: 0 0, 16px 16px;
 }
 
-/* Wax Seal Pulsing */
-@keyframes waxPulse {
+/* Wax Seal Scale Pulse (Only scales child, no box-shadow to prevent square artifact) */
+@keyframes waxGentleScale {
   0%, 100% {
     transform: scale(1);
-    box-shadow: 0 10px 25px -5px rgba(135, 52, 66, 0.45);
   }
   50% {
-    transform: scale(1.06);
-    box-shadow: 0 16px 36px -4px rgba(135, 52, 66, 0.7);
+    transform: scale(1.05);
   }
 }
 
-.wax-seal-pulse {
-  animation: waxPulse 2.2s infinite ease-in-out;
+.wax-seal-scale {
+  animation: waxGentleScale 2.5s infinite ease-in-out;
 }
 
 /* 3D Envelope Helpers */
