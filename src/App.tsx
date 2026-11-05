@@ -143,7 +143,7 @@ export const App: React.FC = () => {
           <div className="flex items-center gap-2">
             <span className="text-[#873442] font-serif text-lg">囍</span>
             <span className="font-serif text-[#873442] text-sm sm:text-base tracking-widest uppercase font-semibold">
-              Văn Thanh & <br></br>Hoài Thương
+              Văn Thanh & Hoài Thương
             </span>
           </div>
 

@@ -30,6 +30,9 @@ export function saveStoredGuests(guests: Guest[]): void {
   }
 }
 
+const FAKE_WISH_NAMES = ['Bác Ba Hùng', 'Quốc Bảo (Bạn Chú Rể)', 'Thanh Thảo & Minh Trí'];
+const FAKE_WISH_IDS = ['w-1', 'w-2', 'w-3'];
+
 export function getStoredWishes(): Wish[] {
   try {
     const raw = localStorage.getItem(WISHES_KEY);
@@ -37,7 +40,7 @@ export function getStoredWishes(): Wish[] {
       return [];
     }
     const list: Wish[] = JSON.parse(raw);
-    return list.filter(w => !['w-1', 'w-2', 'w-3'].includes(w.id));
+    return list.filter(w => !FAKE_WISH_IDS.includes(w.id) && !FAKE_WISH_NAMES.includes(w.guestName?.trim()));
   } catch {
     return [];
   }

@@ -61,17 +61,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       {/* Couple Names - Burgundy (#873442) */}
       <div className="space-y-1 my-3">
-        <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#873442] font-normal tracking-wide uppercase">
-          Võ Văn Thanh
-        </h1>
-        <div className="flex items-center justify-center gap-4 my-2">
-          <span className="h-[1px] w-16 bg-[#A7AD91]/40" />
-          <span className="font-cursive text-3xl sm:text-4xl text-[#596B4F] font-normal">&</span>
-          <span className="h-[1px] w-16 bg-[#A7AD91]/40" />
-        </div>
-        <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#873442] font-normal tracking-wide uppercase">
-          Phùng Thị Hoài Thương
-        </h1>
+        {isBride ? (
+          <>
+            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#873442] font-normal tracking-wide uppercase">
+              Phùng Thị Hoài Thương
+            </h1>
+            <div className="flex items-center justify-center gap-4 my-2">
+              <span className="h-[1px] w-16 bg-[#A7AD91]/40" />
+              <span className="font-cursive text-3xl sm:text-4xl text-[#596B4F] font-normal">&</span>
+              <span className="h-[1px] w-16 bg-[#A7AD91]/40" />
+            </div>
+            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#873442] font-normal tracking-wide uppercase">
+              Võ Văn Thanh
+            </h1>
+          </>
+        ) : (
+          <>
+            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#873442] font-normal tracking-wide uppercase">
+              Võ Văn Thanh
+            </h1>
+            <div className="flex items-center justify-center gap-4 my-2">
+              <span className="h-[1px] w-16 bg-[#A7AD91]/40" />
+              <span className="font-cursive text-3xl sm:text-4xl text-[#596B4F] font-normal">&</span>
+              <span className="h-[1px] w-16 bg-[#A7AD91]/40" />
+            </div>
+            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#873442] font-normal tracking-wide uppercase">
+              Phùng Thị Hoài Thương
+            </h1>
+          </>
+        )}
       </div>
 
       {/* Date & Event Subtitle */}
@@ -91,9 +109,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       {/* Main Arch Hero Photo Frame - Giữ ảnh cưới làm trung tâm, điểm xuyết họa tiết lá xanh rêu */}
       <div className="relative max-w-sm sm:max-w-md mx-auto my-8">
+        
+        {/* Botanical Leaf SVG Accents - Xanh Rêu (#596B4F) */}
+        <div className="absolute -top-6 -left-6 w-16 h-16 pointer-events-none text-[#596B4F]/40 transform -rotate-12">
+          <svg viewBox="0 0 100 100" fill="currentColor">
+            <path d="M50 0 C60 30 90 40 100 50 C70 60 60 90 50 100 C40 70 10 60 0 50 C30 40 40 10 50 0 Z" opacity="0.3" />
+            <path d="M50 10 Q65 45 90 50 Q55 65 50 90 Q45 55 10 50 Q45 45 50 10 Z" />
+          </svg>
+        </div>
+        <div className="absolute -bottom-4 -right-6 w-16 h-16 pointer-events-none text-[#596B4F]/40 transform rotate-45">
+          <svg viewBox="0 0 100 100" fill="currentColor">
+            <path d="M50 0 C60 30 90 40 100 50 C70 60 60 90 50 100 C40 70 10 60 0 50 C30 40 40 10 50 0 Z" opacity="0.3" />
+            <path d="M50 10 Q65 45 90 50 Q55 65 50 90 Q45 55 10 50 Q45 45 50 10 Z" />
+          </svg>
+        </div>
+
         {/* Decorative leafy badge overlay */}
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#596B4F] text-[#FFFDF8] text-[10px] font-serif tracking-widest uppercase z-10 shadow-sm border border-[#A7AD91]">
-          Save The Date
+        <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#596B4F] text-[#FFFDF8] text-[11px] font-serif tracking-widest uppercase mb-3 shadow-sm border border-[#A7AD91]">
+          <span>🌿</span>
+          <span>Save The Date</span>
+          <span>🌿</span>
         </div>
 
         <div className="p-3 bg-[#E9DCD2]/60 rounded-t-[160px] rounded-b-2xl shadow-xl border border-[#A7AD91]/50">

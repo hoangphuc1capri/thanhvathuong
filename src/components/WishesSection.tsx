@@ -8,6 +8,16 @@ interface WishesSectionProps {
   initialGuestName?: string;
 }
 
+const FAKE_IDS = ['w-1', 'w-2', 'w-3'];
+const FAKE_NAMES = ['Bác Ba Hùng', 'Quốc Bảo (Bạn Chú Rể)', 'Thanh Thảo & Minh Trí'];
+
+const isRealWish = (w: Wish): boolean => {
+  if (!w || !w.guestName) return false;
+  if (FAKE_IDS.includes(w.id)) return false;
+  if (FAKE_NAMES.some((name) => w.guestName.trim() === name)) return false;
+  return true;
+};
+
 export const WishesSection: React.FC<WishesSectionProps> = ({ initialGuestName = '' }) => {
   const [wishes, setWishes] = useState<Wish[]>([]);
   const [authorName, setAuthorName] = useState(initialGuestName);
@@ -15,8 +25,20 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ initialGuestName =
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
+    // Purge fake wishes from localStorage if any lingering
+    try {
+      const raw = localStorage.getItem('thanh_thuong_wedding_wishes_v2');
+      if (raw) {
+        const list = JSON.parse(raw);
+        const cleaned = (Array.isArray(list) ? list : []).filter(isRealWish);
+        localStorage.setItem('thanh_thuong_wedding_wishes_v2', JSON.stringify(cleaned));
+      }
+    } catch {
+      // ignore
+    }
+
     fetchWishes().then((data) => {
-      const realWishes = data.filter((w) => !['w-1', 'w-2', 'w-3'].includes(w.id));
+      const realWishes = (Array.isArray(data) ? data : []).filter(isRealWish);
       setWishes(realWishes);
     });
   }, []);

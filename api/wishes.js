@@ -14,10 +14,22 @@ export default async function handler(req, res) {
 
   if (req.method === 'GET') {
     try {
+      // Purge fake wishes permanently from DB
+      try {
+        await sql`
+          DELETE FROM wishes 
+          WHERE id IN ('w-1', 'w-2', 'w-3') 
+             OR guest_name IN ('Bác Ba Hùng', 'Quốc Bảo (Bạn Chú Rể)', 'Thanh Thảo & Minh Trí');
+        `;
+      } catch (e) {
+        // ignore delete failure
+      }
+
       const rows = await sql`
         SELECT id, guest_name as "guestName", content, likes, side, created_at as "createdAt"
         FROM wishes
         WHERE id NOT IN ('w-1', 'w-2', 'w-3')
+          AND guest_name NOT IN ('Bác Ba Hùng', 'Quốc Bảo (Bạn Chú Rể)', 'Thanh Thảo & Minh Trí')
         ORDER BY created_at DESC;
       `;
       return res.status(200).json(rows);

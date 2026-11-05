@@ -89,10 +89,19 @@ function neonApiPlugin() {
         // 4. GET /api/wishes
         if (req.method === 'GET' && url.pathname === '/api/wishes') {
           try {
+            try {
+              await sql`
+                DELETE FROM wishes 
+                WHERE id IN ('w-1', 'w-2', 'w-3') 
+                   OR guest_name IN ('Bác Ba Hùng', 'Quốc Bảo (Bạn Chú Rể)', 'Thanh Thảo & Minh Trí');
+              `;
+            } catch (e) {}
+
             const rows = await sql`
               SELECT id, guest_name as "guestName", content, likes, side, created_at as "createdAt"
               FROM wishes
               WHERE id NOT IN ('w-1', 'w-2', 'w-3')
+                AND guest_name NOT IN ('Bác Ba Hùng', 'Quốc Bảo (Bạn Chú Rể)', 'Thanh Thảo & Minh Trí')
               ORDER BY created_at DESC;
             `;
             return sendJson(rows);
