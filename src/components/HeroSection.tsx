@@ -1,22 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, Clock, MapPin, Heart, Sparkles } from 'lucide-react';
+import { Clock, Heart, Sparkles } from 'lucide-react';
 import { WeddingSide } from '../types';
 
 interface HeroSectionProps {
   guestName?: string;
   salutation?: string;
-  currentSide: WeddingSide;
-  onSideChange: (side: WeddingSide) => void;
+  side: WeddingSide;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   guestName,
   salutation = 'Thân mời',
-  currentSide,
-  onSideChange
+  side
 }) => {
-  // Target date is Dec 12, 2026 for bride, Dec 13, 2026 for groom
-  const targetDateStr = currentSide === 'groom' ? '2026-12-13T11:30:00' : '2026-12-12T11:30:00';
+  const isBride = side === 'bride';
+  const targetDateStr = isBride ? '2026-12-12T11:30:00' : '2026-12-13T11:30:00';
 
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
@@ -58,39 +56,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
       )}
 
-      {/* Side Switcher Pill Tabs */}
-      <div className="max-w-md mx-auto mb-8 bg-white/80 p-1.5 rounded-full shadow-md border border-vintage-gold/30 flex items-center justify-between">
-        <button
-          onClick={() => onSideChange('bride')}
-          className={`flex-1 py-2 px-3 rounded-full text-xs sm:text-sm font-medium transition-all ${
-            currentSide === 'bride'
-              ? 'bg-vintage-green text-white shadow-sm'
-              : 'text-vintage-textMuted hover:text-vintage-deepGreen'
-          }`}
-        >
-          👰 Tiệc Nhà Gái (12/12)
-        </button>
-        <button
-          onClick={() => onSideChange('groom')}
-          className={`flex-1 py-2 px-3 rounded-full text-xs sm:text-sm font-medium transition-all ${
-            currentSide === 'groom'
-              ? 'bg-vintage-ruby text-white shadow-sm'
-              : 'text-vintage-textMuted hover:text-vintage-deepRuby'
-          }`}
-        >
-          🤵 Tiệc Nhà Trai (13/12)
-        </button>
-        <button
-          onClick={() => onSideChange('both')}
-          className={`py-2 px-3 rounded-full text-xs font-medium transition-all ${
-            currentSide === 'both'
-              ? 'bg-vintage-gold text-white shadow-sm'
-              : 'text-vintage-textMuted hover:text-vintage-gold'
-          }`}
-          title="Xem lịch trình cả 2 nhà"
-        >
-          Cả hai
-        </button>
+      {/* Side Badge */}
+      <div className="max-w-md mx-auto mb-6">
+        <span className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest shadow-sm ${
+          isBride ? 'bg-vintage-green text-white' : 'bg-vintage-ruby text-white'
+        }`}>
+          {isBride ? '👰 Tiệc Mừng Nhà Gái ✦ Lễ Vu Quy' : '🤵 Tiệc Mừng Nhà Trai ✦ Lễ Thành Hôn'}
+        </span>
       </div>
 
       {/* Vintage Monogram / Header */}
@@ -150,7 +122,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="flex items-center justify-center gap-2 mb-3">
           <Clock className="w-4 h-4 text-vintage-gold" />
           <h3 className="text-xs uppercase tracking-widest font-semibold text-vintage-deepGreen">
-            Đếm ngược đến ngày chung đôi ({currentSide === 'groom' ? '13/12 - Tiệc Nhà Trai' : '12/12 - Tiệc Nhà Gái'})
+            {isBride ? 'Đếm ngược đến ngày Vu Quy (12/12/2026)' : 'Đếm ngược đến ngày Thành Hôn (13/12/2026)'}
           </h3>
         </div>
 
@@ -192,4 +164,3 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     </section>
   );
 };
-

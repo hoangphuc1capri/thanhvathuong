@@ -12,51 +12,63 @@ import { GallerySection } from './components/GallerySection';
 import { WishesSection } from './components/WishesSection';
 import { Footer } from './components/Footer';
 import { AdminDashboard } from './components/Admin/AdminDashboard';
-import { Settings, Mail, Heart, Sparkles } from 'lucide-react';
+import { AdminLogin } from './components/Admin/AdminLogin';
+import { Mail } from 'lucide-react';
 
 export const App: React.FC = () => {
   const [isAdminView, setIsAdminView] = useState(false);
+  const [isAdminAuth, setIsAdminAuth] = useState(false);
+  
   const [currentGuest, setCurrentGuest] = useState<Guest | null>(null);
   const [currentSide, setCurrentSide] = useState<WeddingSide>('bride');
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
   const [autoPlayMusic, setAutoPlayMusic] = useState(false);
 
-  // Parse URL query params or hash on load
+  // Check URL pathname, hash, and search params
   useEffect(() => {
+    const pathname = window.location.pathname.toLowerCase();
+    const hash = window.location.hash.toLowerCase();
     const params = new URLSearchParams(window.location.search);
-    const hash = window.location.hash;
 
-    if (params.get('admin') === 'true' || hash === '#admin') {
+    // 1. Admin route detection: /admin or #admin or ?admin=true
+    if (pathname.includes('/admin') || hash === '#admin' || params.get('admin') === 'true') {
       setIsAdminView(true);
+      const isAuth = sessionStorage.getItem('thanhvathuong_admin_auth') === 'true';
+      setIsAdminAuth(isAuth);
       return;
     }
 
-    const toSlug = params.get('to');
-    const sideParam = params.get('side') as WeddingSide | null;
+    // 2. Side detection from path: /nha-trai or /nha-gai
+    let side: WeddingSide = 'bride';
+    if (pathname.includes('/nha-trai') || params.get('side') === 'groom') {
+      side = 'groom';
+    } else if (pathname.includes('/nha-gai') || params.get('side') === 'bride') {
+      side = 'bride';
+    }
 
-    const storedGuests = getStoredGuests();
+    // 3. Guest detection from ?to=slug
+    const toSlug = params.get('to');
     if (toSlug) {
+      const storedGuests = getStoredGuests();
       const found = storedGuests.find((g) => g.slug === toSlug);
       if (found) {
         setCurrentGuest(found);
-        setCurrentSide(found.side);
+        side = found.side;
       } else {
-        // Fallback: create dynamic guest display from slug
         const displayName = decodeURIComponent(toSlug).replace(/-/g, ' ');
         setCurrentGuest({
           id: 'temp',
           name: displayName.charAt(0).toUpperCase() + displayName.slice(1),
           salutation: 'Thân mời',
-          side: sideParam || 'bride',
+          side,
           group: 'Khách quý',
           slug: toSlug,
           createdAt: Date.now()
         });
-        if (sideParam) setCurrentSide(sideParam);
       }
-    } else if (sideParam) {
-      setCurrentSide(sideParam);
     }
+
+    setCurrentSide(side);
   }, []);
 
   const handleOpenEnvelope = () => {
@@ -64,11 +76,39 @@ export const App: React.FC = () => {
     setAutoPlayMusic(true);
   };
 
+  const handleLogout = () => {
+    sessionStorage.removeItem('thanhvathuong_admin_auth');
+    setIsAdminAuth(false);
+    setIsAdminView(false);
+    window.location.href = '/';
+  };
+
+  // Render Admin Screen
   if (isAdminView) {
-    return <AdminDashboard onBackToInvitation={() => setIsAdminView(false)} />;
+    if (!isAdminAuth) {
+      return (
+        <AdminLogin
+          onSuccess={() => setIsAdminAuth(true)}
+          onBackToHome={() => {
+            setIsAdminView(false);
+            window.location.href = '/';
+          }}
+        />
+      );
+    }
+    return (
+      <AdminDashboard
+        onBackToInvitation={() => {
+          setIsAdminView(false);
+          window.location.href = currentSide === 'groom' ? '/nha-trai' : '/nha-gai';
+        }}
+        onLogout={handleLogout}
+      />
+    );
   }
 
-  const { bride, groom } = weddingData.events;
+  const currentEvent = currentSide === 'groom' ? weddingData.events.groom : weddingData.events.bride;
+  const isBride = currentSide === 'bride';
 
   return (
     <div className="min-h-screen bg-[#FDFBF7] text-vintage-textMain relative vintage-pattern selection:bg-vintage-green selection:text-white">
@@ -81,24 +121,18 @@ export const App: React.FC = () => {
         <EnvelopeModal
           guestName={currentGuest.name}
           salutation={currentGuest.salutation}
-          sideText={
-            currentGuest.side === 'bride'
-              ? 'Lời Mời Từ Gia Đình Nhà Gái'
-              : currentGuest.side === 'groom'
-              ? 'Lời Mời Từ Gia Đình Nhà Trai'
-              : 'Lời Mời Từ Gia Đình Hai Họ'
-          }
+          side={currentSide}
           onOpen={handleOpenEnvelope}
         />
       )}
 
-      {/* Floating Header Bar */}
+      {/* Floating Header Bar (No admin button for normal visitors) */}
       <header className="sticky top-0 z-30 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-vintage-gold/30 px-4 py-2.5 shadow-sm">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-vintage-ruby font-serif text-lg">囍</span>
             <span className="font-serif font-bold text-vintage-deepGreen text-sm sm:text-base tracking-wide">
-              Văn Thanh & Hoài Thương
+              Võ Văn Thanh & Phùng Thị Hoài Thương
             </span>
           </div>
 
@@ -113,92 +147,46 @@ export const App: React.FC = () => {
                 <span className="hidden sm:inline">Mở Lại Phong Bì</span>
               </button>
             )}
-
-            <button
-              onClick={() => setIsAdminView(true)}
-              className="px-3 py-1.5 rounded-full bg-vintage-deepGreen text-white text-[11px] font-semibold hover:bg-vintage-green flex items-center gap-1 shadow-sm transition-colors"
-            >
-              <Settings className="w-3.5 h-3.5 text-vintage-goldLight" />
-              <span>Quản Lý Thiệp</span>
-            </button>
+            
+            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${
+              isBride ? 'bg-vintage-green/10 text-vintage-green border-vintage-green/30' : 'bg-vintage-ruby/10 text-vintage-ruby border-vintage-ruby/30'
+            }`}>
+              {isBride ? 'Tiệc Nhà Gái' : 'Tiệc Nhà Trai'}
+            </span>
           </div>
         </div>
       </header>
 
-      {/* Hero Section */}
+      {/* Hero Section (Dedicated to this side only) */}
       <HeroSection
         guestName={currentGuest?.name}
         salutation={currentGuest?.salutation}
-        currentSide={currentSide}
-        onSideChange={(side) => setCurrentSide(side)}
+        side={currentSide}
       />
 
-      {/* Family Section */}
-      <FamilySection currentSide={currentSide} />
+      {/* Family Section (Highlighting this host family) */}
+      <FamilySection side={currentSide} />
 
-      {/* Events Section */}
-      <section className="py-12 px-4 max-w-5xl mx-auto">
-        <div className="text-center mb-10">
+      {/* Dedicated Event Details (Only this event - absolutely separated) */}
+      <section className="py-12 px-4 max-w-4xl mx-auto">
+        <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-2 mb-2">
             <span className="h-[1px] w-8 bg-vintage-gold/60" />
             <p className="text-xs uppercase tracking-[0.25em] text-vintage-gold font-semibold">
-              Lịch Trình Sự Kiện
+              {isBride ? 'Thông Tin Lễ Vu Quy' : 'Thông Tin Lễ Thành Hôn'}
             </p>
             <span className="h-[1px] w-8 bg-vintage-gold/60" />
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl text-vintage-deepGreen font-bold">
-            Thời Gian & Địa Điểm
+            Thời Gian & Địa Điểm Tổ Chức
           </h2>
-          <p className="text-xs sm:text-sm text-vintage-textMuted mt-2 italic max-w-lg mx-auto">
-            Kính mời quý khách tham dự đúng giờ để cùng chung vui và lưu lại những khoảnh khắc đẹp nhất
+          <p className="text-xs sm:text-sm text-vintage-textMuted mt-2 italic max-w-md mx-auto">
+            Sự hiện diện của quý khách là niềm vinh hạnh to lớn cho gia đình chúng em!
           </p>
         </div>
 
-        {/* Dynamic Display based on Side */}
-        <div className="space-y-8">
-          {/* If Bride Side is selected or Both */}
-          {(currentSide === 'bride' || currentSide === 'both') && (
-            <div className="space-y-3">
-              <EventCard event={bride} isPrimary={currentSide === 'bride'} />
-            </div>
-          )}
-
-          {/* If Groom Side is selected or Both */}
-          {(currentSide === 'groom' || currentSide === 'both') && (
-            <div className="space-y-3">
-              <EventCard event={groom} isPrimary={currentSide === 'groom'} />
-            </div>
-          )}
-
-          {/* If looking at one side, show friendly option to view the other side */}
-          {currentSide === 'bride' && (
-            <div className="text-center pt-2">
-              <p className="text-xs text-vintage-textMuted">
-                Bạn muốn xem thêm thông tin tiệc mừng bên Nhà Trai?{' '}
-                <button
-                  onClick={() => setCurrentSide('groom')}
-                  className="text-vintage-ruby font-semibold underline hover:text-vintage-deepRuby ml-1"
-                >
-                  Xem Tiệc Nhà Trai (13/12 tại Khánh Hòa) ➜
-                </button>
-              </p>
-            </div>
-          )}
-
-          {currentSide === 'groom' && (
-            <div className="text-center pt-2">
-              <p className="text-xs text-vintage-textMuted">
-                Bạn muốn xem thêm thông tin tiệc mừng bên Nhà Gái?{' '}
-                <button
-                  onClick={() => setCurrentSide('bride')}
-                  className="text-vintage-green font-semibold underline hover:text-vintage-deepGreen ml-1"
-                >
-                  Xem Tiệc Nhà Gái (12/12 tại Lâm Đồng) ➜
-                </button>
-              </p>
-            </div>
-          )}
-        </div>
+        {/* Single Dedicated Event Card */}
+        <EventCard event={currentEvent} isPrimary={true} />
       </section>
 
       {/* Dress Code Section */}
@@ -210,12 +198,11 @@ export const App: React.FC = () => {
       {/* Wishes Section */}
       <WishesSection initialGuestName={currentGuest?.name} />
 
-      {/* Footer */}
-      <Footer onOpenAdmin={() => setIsAdminView(true)} />
+      {/* Footer (No admin button) */}
+      <Footer />
 
     </div>
   );
 };
 
 export default App;
-

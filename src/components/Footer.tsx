@@ -1,11 +1,7 @@
 import React from 'react';
-import { Heart, Settings } from 'lucide-react';
+import { Heart } from 'lucide-react';
 
-interface FooterProps {
-  onOpenAdmin: () => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
+export const Footer: React.FC = () => {
   return (
     <footer className="py-16 px-4 text-center bg-vintage-deepGreen text-vintage-cream relative overflow-hidden border-t-4 border-vintage-gold">
       
@@ -30,18 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
           <Heart className="w-3.5 h-3.5 fill-current text-vintage-ruby" />
         </div>
 
-        {/* Admin management access button */}
-        <div className="pt-8">
-          <button
-            onClick={onOpenAdmin}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-vintage-cream/70 hover:text-white text-xs border border-white/20 transition-all"
-          >
-            <Settings className="w-3.5 h-3.5" />
-            <span>Trang Quản Lý Thiệp & Khách Mời</span>
-          </button>
-        </div>
-
-        <p className="text-[10px] text-vintage-cream/40 pt-4">
+        <p className="text-[10px] text-vintage-cream/40 pt-6">
           © 2026 Võ Văn Thanh & Phùng Thị Hoài Thương Wedding Invitation
         </p>
 
@@ -49,4 +34,3 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
     </footer>
   );
 };
-

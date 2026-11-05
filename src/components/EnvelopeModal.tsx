@@ -1,20 +1,23 @@
 import React from 'react';
 import { MailOpen, Heart, Sparkles } from 'lucide-react';
 import { fireWeddingConfetti } from '../utils/confetti';
+import { WeddingSide } from '../types';
 
 interface EnvelopeModalProps {
   guestName?: string;
   salutation?: string;
-  sideText?: string;
+  side: WeddingSide;
   onOpen: () => void;
 }
 
 export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
   guestName = 'Quý Khách & Người Thương',
   salutation = 'Trân trọng kính mời',
-  sideText = 'Gia đình Hai Họ',
+  side,
   onOpen,
 }) => {
+  const isBride = side === 'bride';
+
   const handleOpenEnvelope = () => {
     fireWeddingConfetti();
     onOpen();
@@ -31,7 +34,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
       <div className="relative w-full max-w-lg bg-[#FAF6F0] rounded-2xl shadow-2xl overflow-hidden border-2 border-vintage-gold/50 transform transition-all duration-700 animate-in fade-in zoom-in-95">
         
         {/* Envelope Top Flap Effect */}
-        <div className="h-4 bg-gradient-to-r from-vintage-green via-vintage-gold to-vintage-green" />
+        <div className={`h-4 bg-gradient-to-r ${isBride ? 'from-vintage-green via-vintage-gold to-vintage-green' : 'from-vintage-ruby via-vintage-gold to-vintage-ruby'}`} />
 
         {/* Inner Card Content */}
         <div className="p-8 sm:p-10 text-center relative">
@@ -46,13 +49,13 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
           <div className="flex items-center justify-center gap-2 mb-2">
             <span className="h-[1px] w-8 bg-vintage-gold/60" />
             <p className="text-xs uppercase tracking-[0.25em] text-vintage-gold font-semibold">
-              Thiệp Mời Thành Hôn
+              {isBride ? 'Thiệp Vu Quy' : 'Thiệp Thành Hôn'}
             </p>
             <span className="h-[1px] w-8 bg-vintage-gold/60" />
           </div>
 
           <h3 className="text-sm text-vintage-textMuted tracking-wider mb-2 font-serif italic">
-            {sideText}
+            {isBride ? 'Gia Đình Nhà Gái Kính Mời' : 'Gia Đình Nhà Trai Kính Mời'}
           </h3>
 
           {/* Groom & Bride Names */}
@@ -82,7 +85,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
             </h2>
             <p className="text-xs text-vintage-textMuted mt-1.5 flex items-center justify-center gap-1">
               <Heart className="w-3.5 h-3.5 text-vintage-ruby fill-vintage-ruby" />
-              Đến chung vui trong ngày trọng đại của chúng em
+              Đến chung vui cùng gia đình chúng em
             </p>
           </div>
 
@@ -100,7 +103,9 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
               </div>
 
               {/* Action text */}
-              <div className="mt-4 flex items-center gap-2 px-5 py-2.5 rounded-full bg-vintage-green text-vintage-cream text-sm font-medium shadow-md group-hover:bg-vintage-deepGreen transition-colors">
+              <div className={`mt-4 flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-medium shadow-md transition-colors ${
+                isBride ? 'bg-vintage-green hover:bg-vintage-deepGreen' : 'bg-vintage-ruby hover:bg-vintage-deepRuby'
+              }`}>
                 <MailOpen className="w-4 h-4 text-vintage-gold" />
                 <span>Chạm Để Mở Thiệp</span>
                 <Sparkles className="w-3.5 h-3.5 text-vintage-gold animate-bounce" />
@@ -116,7 +121,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
         {/* Envelope Bottom Accent */}
         <div className="py-2.5 bg-vintage-warmBg border-t border-vintage-gold/20 text-center">
           <p className="text-[11px] text-vintage-textMuted tracking-widest uppercase">
-            12.12.2026 ✦ Lâm Đồng &nbsp;|&nbsp; 13.12.2026 ✦ Khánh Hòa
+            {isBride ? '11h30 Thứ Bảy, 12.12.2026 ✦ Tư Gia Nhà Gái (Lâm Đồng)' : '11h30 Chủ Nhật, 13.12.2026 ✦ Nhà Hàng Hoa Viên Ngọc Bích (Khánh Hòa)'}
           </p>
         </div>
 
@@ -124,4 +129,3 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
     </div>
   );
 };
-

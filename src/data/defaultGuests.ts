@@ -69,19 +69,6 @@ export const defaultGuests: Guest[] = [
     note: 'Team phát triển dự án',
     slug: 'dong-nghiep-tech',
     createdAt: Date.now() - 86400000 * 1
-  },
-
-  // Khách chung cả 2 bên
-  {
-    id: 'g-7',
-    name: 'Vợ chồng Chú Nam & Thím Mai',
-    salutation: 'Kính mời',
-    side: 'both',
-    group: 'Bạn thân Gia đình 2 bên',
-    phone: '0945678901',
-    note: 'Khách quý 2 họ',
-    slug: 'chu-nam-thim-mai',
-    createdAt: Date.now() - 86400000 * 4
   }
 ];
 
@@ -111,4 +98,3 @@ export const defaultWishes: Wish[] = [
     side: 'bride'
   }
 ];
-

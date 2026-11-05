@@ -73,8 +73,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
     'Bạn bè Cô Dâu',
     'Bạn bè Chú Rể',
     'Đồng nghiệp',
-    'Láng giềng / Hàng xóm',
-    'Khách chung 2 họ'
+    'Láng giềng / Hàng xóm'
   ];
 
   return (
@@ -104,41 +103,32 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
           {/* Side (Nhà Trai / Nhà Gái) */}
           <div>
             <label className="block text-xs font-bold text-vintage-deepGreen uppercase tracking-wider mb-1.5">
-              Khách thuộc phía nào:
+              Khách thuộc tiệc nào:
             </label>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => setSide('bride')}
-                className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all ${
+                className={`py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${
                   side === 'bride'
                     ? 'bg-vintage-green text-white border-vintage-green shadow-sm'
                     : 'bg-white text-vintage-textMuted border-gray-200 hover:border-vintage-green'
                 }`}
               >
-                👰 Nhà Gái (12/12)
+                <span>👰</span>
+                <span>Nhà Gái (12/12 - Lâm Đồng)</span>
               </button>
               <button
                 type="button"
                 onClick={() => setSide('groom')}
-                className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all ${
+                className={`py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${
                   side === 'groom'
                     ? 'bg-vintage-ruby text-white border-vintage-ruby shadow-sm'
                     : 'bg-white text-vintage-textMuted border-gray-200 hover:border-vintage-ruby'
                 }`}
               >
-                🤵 Nhà Trai (13/12)
-              </button>
-              <button
-                type="button"
-                onClick={() => setSide('both')}
-                className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all ${
-                  side === 'both'
-                    ? 'bg-vintage-gold text-white border-vintage-gold shadow-sm'
-                    : 'bg-white text-vintage-textMuted border-gray-200 hover:border-vintage-gold'
-                }`}
-              >
-                ✦ Cả Hai Nhà
+                <span>🤵</span>
+                <span>Nhà Trai (13/12 - Khánh Hòa)</span>
               </button>
             </div>
           </div>
@@ -201,7 +191,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
             </datalist>
           </div>
 
-          {/* Phone Number */}
+          {/* Phone Number & Slug */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-bold text-vintage-deepGreen uppercase tracking-wider mb-1.5">
@@ -224,7 +214,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
                 type="text"
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
-                placeholder="tên-khach"
+                placeholder="ten-khach"
                 className="w-full px-4 py-2.5 rounded-xl border border-vintage-gold/40 focus:ring-2 focus:ring-vintage-green bg-white text-sm"
               />
             </div>
@@ -268,4 +258,3 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
     </div>
   );
 };
-

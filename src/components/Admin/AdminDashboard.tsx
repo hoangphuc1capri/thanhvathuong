@@ -5,14 +5,15 @@ import { GuestModal } from './GuestModal';
 import { QRCodeModal } from './QRCodeModal';
 import { 
   Users, UserPlus, Search, Copy, Check, QrCode, ExternalLink, 
-  Edit3, Trash2, Download, ArrowLeft, Heart, Sparkles 
+  Edit3, Trash2, Download, ArrowLeft, LogOut, Lock 
 } from 'lucide-react';
 
 interface AdminDashboardProps {
   onBackToInvitation: () => void;
+  onLogout: () => void;
 }
 
-export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitation }) => {
+export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitation, onLogout }) => {
   const [guests, setGuests] = useState<Guest[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterSide, setFilterSide] = useState<'all' | WeddingSide>('all');
@@ -69,13 +70,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
   const totalCount = guests.length;
   const brideCount = guests.filter((g) => g.side === 'bride').length;
   const groomCount = guests.filter((g) => g.side === 'groom').length;
-  const bothCount = guests.filter((g) => g.side === 'both').length;
 
   const exportCSV = () => {
-    const headers = ['ID,Tên Khách Mời,Danh Xưng,Phía,Nhóm,Số Điện Thoại,Ghi Chú,Link Thiệp'];
+    const headers = ['ID,Tên Khách Mời,Danh Xưng,Phía Tiệc,Nhóm,Số Điện Thoại,Ghi Chú,Link Thiệp'];
     const rows = guests.map((g) => {
       const inviteUrl = generateInviteUrl(g);
-      const sideText = g.side === 'bride' ? 'Nhà Gái' : g.side === 'groom' ? 'Nhà Trai' : 'Cả Hai';
+      const sideText = g.side === 'bride' ? 'Nhà Gái (12/12)' : 'Nhà Trai (13/12)';
       return `"${g.id}","${g.name}","${g.salutation}","${sideText}","${g.group}","${g.phone || ''}","${g.note || ''}","${inviteUrl}"`;
     });
     const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers, ...rows].join('\n');
@@ -98,7 +98,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
             <button
               onClick={onBackToInvitation}
               className="p-2.5 rounded-full bg-white border border-vintage-gold/40 text-vintage-deepGreen hover:bg-vintage-warmBg transition-colors shadow-sm"
-              title="Quay lại xem thiệp cưới"
+              title="Xem thiệp cưới Nhà Gái"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
@@ -118,10 +118,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
           <div className="flex items-center gap-2">
             <button
               onClick={exportCSV}
-              className="py-2.5 px-4 rounded-xl bg-white border border-vintage-gold/50 text-vintage-deepGreen hover:bg-vintage-warmBg text-xs font-semibold flex items-center gap-1.5 shadow-sm"
+              className="py-2.5 px-3.5 rounded-xl bg-white border border-vintage-gold/50 text-vintage-deepGreen hover:bg-vintage-warmBg text-xs font-semibold flex items-center gap-1.5 shadow-sm"
             >
               <Download className="w-4 h-4 text-vintage-gold" />
-              <span>Xuất File Excel/CSV</span>
+              <span>Xuất Excel/CSV</span>
             </button>
 
             <button
@@ -132,16 +132,24 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
               className="py-2.5 px-4 rounded-xl bg-vintage-deepGreen hover:bg-vintage-green text-white text-xs font-semibold flex items-center gap-1.5 shadow-md"
             >
               <UserPlus className="w-4 h-4 text-vintage-goldLight" />
-              <span>Thêm Khách Mời Mới</span>
+              <span>Thêm Khách Mới</span>
+            </button>
+
+            <button
+              onClick={onLogout}
+              className="p-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-semibold transition-colors"
+              title="Đăng xuất khỏi trang quản trị"
+            >
+              <LogOut className="w-4 h-4" />
             </button>
           </div>
         </div>
 
         {/* KPI Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
           <div className="bg-white p-4 rounded-2xl shadow-card-soft border border-vintage-gold/30">
             <div className="flex items-center justify-between">
-              <span className="text-xs uppercase tracking-wider text-vintage-textMuted font-medium">Tổng Khách</span>
+              <span className="text-xs uppercase tracking-wider text-vintage-textMuted font-medium">Tổng Khách Mời</span>
               <Users className="w-4 h-4 text-vintage-deepGreen" />
             </div>
             <p className="font-serif text-2xl sm:text-3xl font-bold text-vintage-deepGreen mt-2">
@@ -151,32 +159,24 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
 
           <div className="bg-white p-4 rounded-2xl shadow-card-soft border border-vintage-green/30">
             <div className="flex items-center justify-between">
-              <span className="text-xs uppercase tracking-wider text-vintage-green font-medium">Nhà Gái (12/12)</span>
+              <span className="text-xs uppercase tracking-wider text-vintage-green font-medium">Khách Tiệc Nhà Gái (12/12)</span>
               <span className="text-xs">👰</span>
             </div>
             <p className="font-serif text-2xl sm:text-3xl font-bold text-vintage-green mt-2">
               {brideCount}
             </p>
+            <p className="text-[11px] text-vintage-textMuted mt-1">165 Đà Giang, Tà Hine, Lâm Đồng</p>
           </div>
 
           <div className="bg-white p-4 rounded-2xl shadow-card-soft border border-vintage-ruby/30">
             <div className="flex items-center justify-between">
-              <span className="text-xs uppercase tracking-wider text-vintage-ruby font-medium">Nhà Trai (13/12)</span>
+              <span className="text-xs uppercase tracking-wider text-vintage-ruby font-medium">Khách Tiệc Nhà Trai (13/12)</span>
               <span className="text-xs">🤵</span>
             </div>
             <p className="font-serif text-2xl sm:text-3xl font-bold text-vintage-ruby mt-2">
               {groomCount}
             </p>
-          </div>
-
-          <div className="bg-white p-4 rounded-2xl shadow-card-soft border border-vintage-gold/30">
-            <div className="flex items-center justify-between">
-              <span className="text-xs uppercase tracking-wider text-vintage-gold font-medium">Khách Cả Hai Nhà</span>
-              <Sparkles className="w-4 h-4 text-vintage-gold" />
-            </div>
-            <p className="font-serif text-2xl sm:text-3xl font-bold text-vintage-gold mt-2">
-              {bothCount}
-            </p>
+            <p className="text-[11px] text-vintage-textMuted mt-1">Hoa Viên Ngọc Bích, Lâm Sơn, Khánh Hòa</p>
           </div>
         </div>
 
@@ -193,7 +193,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
             />
           </div>
 
-          <div className="flex items-center gap-1.5 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+          <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               onClick={() => setFilterSide('all')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
@@ -224,16 +224,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
             >
               🤵 Nhà Trai ({groomCount})
             </button>
-            <button
-              onClick={() => setFilterSide('both')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
-                filterSide === 'both'
-                  ? 'bg-vintage-gold text-white'
-                  : 'bg-vintage-warmBg text-vintage-textMuted hover:bg-gray-200'
-              }`}
-            >
-              Cả hai ({bothCount})
-            </button>
           </div>
         </div>
 
@@ -247,7 +237,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
                   <th className="py-3.5 px-4 font-bold">Phía Tiệc</th>
                   <th className="py-3.5 px-4 font-bold">Nhóm</th>
                   <th className="py-3.5 px-4 font-bold">Số ĐT</th>
-                  <th className="py-3.5 px-4 font-bold text-center">Gửi Mời & Link</th>
+                  <th className="py-3.5 px-4 font-bold text-center">Gửi Mời & Link Riêng</th>
                   <th className="py-3.5 px-4 font-bold text-right">Thao Tác</th>
                 </tr>
               </thead>
@@ -282,19 +272,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
                         </td>
 
                         <td className="py-3.5 px-4">
-                          {guest.side === 'bride' && (
+                          {guest.side === 'bride' ? (
                             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-vintage-green/10 text-vintage-green border border-vintage-green/20">
                               👰 Nhà Gái (12/12)
                             </span>
-                          )}
-                          {guest.side === 'groom' && (
+                          ) : (
                             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-vintage-ruby/10 text-vintage-ruby border border-vintage-ruby/20">
                               🤵 Nhà Trai (13/12)
-                            </span>
-                          )}
-                          {guest.side === 'both' && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-vintage-gold/15 text-vintage-gold border border-vintage-gold/30">
-                              ✦ Cả Hai Nhà
                             </span>
                           )}
                         </td>
@@ -408,4 +392,3 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
     </div>
   );
 };
-
