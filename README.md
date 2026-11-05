@@ -21,7 +21,6 @@ Trang web thiệp cưới phong cách **Vintage Indochine / Cổ Điển Việt 
   - Phía Nhà Trai: Chị Trâm (0961561928)
 - **Dress Code Thanh Lịch:** Tone Pastel / Formal (Pink, Beige, White, Blue) cùng thông điệp *"Khách mời đẹp là được ✨"*.
 - **Album Ảnh Cưới Tương Tác:** Trưng bày 15 bức ảnh chất lượng cao đã được tối ưu tốc độ tải trang, có Lightbox xem ảnh to và vuốt chuyển ảnh mượt mà.
-- **Hộp Mừng Cưới (VietQR):** Tự động sinh mã QR ngân hàng chuẩn Napas cho Chú Rể (MB Bank) và Cô Dâu (Vietcombank) kèm nút sao chép số tài khoản 1-click.
 - **Sổ Lưu Bút:** Khách mời gửi lời chúc phúc và thả tim tương tác sinh động.
 - **Nhạc Cưới Nền:** Tự động phát với nút bật/tắt đĩa nhạc xoay tinh tế ở góc màn hình.
 

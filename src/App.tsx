@@ -9,7 +9,6 @@ import { FamilySection } from './components/FamilySection';
 import { EventCard } from './components/EventCard';
 import { DressCodeSection } from './components/DressCodeSection';
 import { GallerySection } from './components/GallerySection';
-import { GiftBoxSection } from './components/GiftBoxSection';
 import { WishesSection } from './components/WishesSection';
 import { Footer } from './components/Footer';
 import { AdminDashboard } from './components/Admin/AdminDashboard';
@@ -207,9 +206,6 @@ export const App: React.FC = () => {
 
       {/* Photo Gallery Section */}
       <GallerySection />
-
-      {/* Gift Box / QR Mừng Cưới */}
-      <GiftBoxSection />
 
       {/* Wishes Section */}
       <WishesSection initialGuestName={currentGuest?.name} />
