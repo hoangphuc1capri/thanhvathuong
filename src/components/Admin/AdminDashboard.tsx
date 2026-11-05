@@ -6,7 +6,7 @@ import { GuestModal } from './GuestModal';
 import { QRCodeModal } from './QRCodeModal';
 import { 
   Users, UserPlus, Search, Copy, Check, QrCode, ExternalLink, 
-  Edit3, Trash2, Download, ArrowLeft, LogOut, Lock 
+  Edit3, Trash2, Download, ArrowLeft, LogOut, Lock, ChevronDown 
 } from 'lucide-react';
 
 interface AdminDashboardProps {
@@ -24,6 +24,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
   const [qrGuest, setQrGuest] = useState<Guest | null>(null);
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [isExportMenuOpen, setIsExportMenuOpen] = useState(false);
 
   useEffect(() => {
     fetchGuests().then((data) => setGuests(data));
@@ -72,18 +73,32 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
   const brideCount = guests.filter((g) => g.side === 'bride').length;
   const groomCount = guests.filter((g) => g.side === 'groom').length;
 
-  const exportCSV = () => {
-    const headers = ['ID,Tên Khách Mời,Danh Xưng,Phía Tiệc,Nhóm,Số Điện Thoại,Ghi Chú,Link Thiệp'];
-    const rows = guests.map((g) => {
+  const handleExportCSV = (targetSide: 'all' | 'bride' | 'groom') => {
+    setIsExportMenuOpen(false);
+
+    let targetGuests = guests;
+    let fileName = 'Danh_Sach_Tat_Ca_Khach_Moi_Thanh_Thuong.csv';
+
+    if (targetSide === 'bride') {
+      targetGuests = guests.filter((g) => g.side === 'bride');
+      fileName = 'Danh_Sach_Khach_Moi_Nha_Gai_Thanh_Thuong.csv';
+    } else if (targetSide === 'groom') {
+      targetGuests = guests.filter((g) => g.side === 'groom');
+      fileName = 'Danh_Sach_Khach_Moi_Nha_Trai_Thanh_Thuong.csv';
+    }
+
+    const headers = ['STT,Họ và Tên,Danh Xưng,Phía Tiệc,Nhóm Quan Hệ,Số Điện Thoại,Ghi Chú,Đường Dẫn Thiệp Mời'];
+    const rows = targetGuests.map((g, index) => {
       const inviteUrl = generateInviteUrl(g);
-      const sideText = g.side === 'bride' ? 'Nhà Gái (12/12)' : 'Nhà Trai (13/12)';
-      return `"${g.id}","${g.name}","${g.salutation}","${sideText}","${g.group}","${g.phone || ''}","${g.note || ''}","${inviteUrl}"`;
+      const sideText = g.side === 'bride' ? 'Nhà Gái (12/12 - Lâm Đồng)' : 'Nhà Trai (13/12 - Khánh Hòa)';
+      return `"${index + 1}","${g.name}","${g.salutation}","${sideText}","${g.group}","${g.phone || ''}","${g.note || ''}","${inviteUrl}"`;
     });
+
     const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers, ...rows].join('\n');
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `Danh_Sach_Khach_Moi_Thanh_Thuong.csv`);
+    link.setAttribute('download', fileName);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -117,13 +132,83 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              onClick={exportCSV}
-              className="py-2.5 px-3.5 rounded-xl bg-white border border-[#A7AD91]/50 text-[#332D2A] hover:bg-[#E9DCD2]/30 text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors"
-            >
-              <Download className="w-4 h-4 text-[#596B4F]" />
-              <span>Xuất Excel/CSV</span>
-            </button>
+            
+            {/* Export Dropdown with 2 Sides / All Options */}
+            <div className="relative">
+              <button
+                onClick={() => setIsExportMenuOpen(!isExportMenuOpen)}
+                className="py-2.5 px-3.5 rounded-xl bg-white border border-[#A7AD91]/50 text-[#332D2A] hover:bg-[#E9DCD2]/30 text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors"
+                title="Tùy chọn xuất file danh sách khách mời"
+              >
+                <Download className="w-4 h-4 text-[#596B4F]" />
+                <span>Xuất Excel/CSV</span>
+                <ChevronDown className={`w-3.5 h-3.5 text-[#596B4F] transition-transform ${isExportMenuOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              {isExportMenuOpen && (
+                <>
+                  <div 
+                    className="fixed inset-0 z-40" 
+                    onClick={() => setIsExportMenuOpen(false)} 
+                  />
+                  <div className="absolute right-0 mt-2 w-64 bg-[#FFFDF8] rounded-xl shadow-xl border border-[#A7AD91]/50 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+                    <div className="px-3 py-1.5 border-b border-[#A7AD91]/20">
+                      <p className="text-[10px] uppercase font-bold tracking-wider text-[#596B4F]">
+                        Chọn danh sách xuất file
+                      </p>
+                    </div>
+
+                    <button
+                      onClick={() => handleExportCSV('bride')}
+                      className="w-full px-3.5 py-2.5 text-left text-xs font-medium text-[#332D2A] hover:bg-[#E9DCD2]/50 flex items-center justify-between transition-colors"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="text-base">🌸</span>
+                        <div>
+                          <span className="font-semibold text-[#873442]">Khách Nhà Gái</span>
+                          <p className="text-[10px] text-[#332D2A]/60">Vu Quy 12/12 • Lâm Đồng</p>
+                        </div>
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#873442]/10 text-[#873442]">
+                        {brideCount}
+                      </span>
+                    </button>
+
+                    <button
+                      onClick={() => handleExportCSV('groom')}
+                      className="w-full px-3.5 py-2.5 text-left text-xs font-medium text-[#332D2A] hover:bg-[#E9DCD2]/50 flex items-center justify-between transition-colors border-t border-[#A7AD91]/15"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="text-base">🤵</span>
+                        <div>
+                          <span className="font-semibold text-[#596B4F]">Khách Nhà Trai</span>
+                          <p className="text-[10px] text-[#332D2A]/60">Thành Hôn 13/12 • Khánh Hòa</p>
+                        </div>
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#596B4F]/10 text-[#596B4F]">
+                        {groomCount}
+                      </span>
+                    </button>
+
+                    <button
+                      onClick={() => handleExportCSV('all')}
+                      className="w-full px-3.5 py-2.5 text-left text-xs font-medium text-[#332D2A] hover:bg-[#E9DCD2]/50 flex items-center justify-between transition-colors border-t border-[#A7AD91]/20"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="text-base">📋</span>
+                        <div>
+                          <span className="font-semibold text-[#332D2A]">Tất Cả Khách Mời</span>
+                          <p className="text-[10px] text-[#332D2A]/60">Tổng hợp cả 2 họ</p>
+                        </div>
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#596B4F] text-white">
+                        {totalCount}
+                      </span>
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
 
             <button
               onClick={() => {
