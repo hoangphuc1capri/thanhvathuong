@@ -58,11 +58,11 @@ export const FamilySection: React.FC<FamilySectionProps> = ({ side }) => {
 
               {/* Bride Profile */}
               <div className="mt-2 flex flex-col items-center">
-                <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-vintage-green p-1 shadow-md mb-3">
+                <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-vintage-green p-1 shadow-md mb-3 bg-vintage-warmBg">
                   <img
                     src={bride.avatar}
                     alt={bride.name}
-                    className="w-full h-full object-cover rounded-full"
+                    className="w-full h-full object-cover object-top rounded-full"
                   />
                 </div>
                 <span className="text-xs uppercase tracking-wider text-vintage-textMuted font-medium">
@@ -101,11 +101,11 @@ export const FamilySection: React.FC<FamilySectionProps> = ({ side }) => {
 
               {/* Groom Profile */}
               <div className="mt-2 flex flex-col items-center">
-                <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-vintage-ruby p-1 shadow-md mb-3">
+                <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-vintage-ruby p-1 shadow-md mb-3 bg-vintage-warmBg">
                   <img
                     src={groom.avatar}
                     alt={groom.name}
-                    className="w-full h-full object-cover rounded-full"
+                    className="w-full h-full object-cover object-top rounded-full"
                   />
                 </div>
                 <span className="text-xs uppercase tracking-wider text-vintage-textMuted font-medium">
@@ -143,11 +143,11 @@ export const FamilySection: React.FC<FamilySectionProps> = ({ side }) => {
 
               {/* Groom Profile */}
               <div className="mt-2 flex flex-col items-center">
-                <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-vintage-gold p-1 shadow-md mb-3">
+                <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-vintage-gold p-1 shadow-md mb-3 bg-vintage-warmBg">
                   <img
                     src={groom.avatar}
                     alt={groom.name}
-                    className="w-full h-full object-cover rounded-full"
+                    className="w-full h-full object-cover object-top rounded-full"
                   />
                 </div>
                 <span className="text-xs uppercase tracking-wider text-vintage-textMuted font-medium">
@@ -182,11 +182,11 @@ export const FamilySection: React.FC<FamilySectionProps> = ({ side }) => {
 
               {/* Bride Profile */}
               <div className="mt-2 flex flex-col items-center">
-                <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-vintage-gold p-1 shadow-md mb-3">
+                <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-vintage-gold p-1 shadow-md mb-3 bg-vintage-warmBg">
                   <img
                     src={bride.avatar}
                     alt={bride.name}
-                    className="w-full h-full object-cover rounded-full"
+                    className="w-full h-full object-cover object-top rounded-full"
                   />
                 </div>
                 <span className="text-xs uppercase tracking-wider text-vintage-textMuted font-medium">
