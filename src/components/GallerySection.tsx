@@ -33,28 +33,28 @@ export const GallerySection: React.FC = () => {
   return (
     <section className="py-16 px-4 max-w-5xl mx-auto">
       <div className="text-center mb-12">
-        <p className="text-[11px] uppercase tracking-[0.3em] text-[#C83E4D] font-serif font-semibold mb-2">
+        <p className="text-[11px] uppercase tracking-[0.3em] text-[#596B4F] font-serif font-semibold mb-2">
           Khoảnh Khắc Kỷ Niệm
         </p>
-        <h2 className="font-serif text-3xl sm:text-4xl text-[#8B1E2D] font-normal">
+        <h2 className="font-serif text-3xl sm:text-4xl text-[#873442] font-normal">
           Album Ảnh Cưới
         </h2>
-        <div className="w-12 h-[1.5px] bg-[#C83E4D]/50 mx-auto mt-3" />
+        <div className="w-12 h-[1.5px] bg-[#596B4F]/50 mx-auto mt-3" />
 
-        <p className="font-serif italic text-xs sm:text-sm text-[#6B5458] mt-4 max-w-lg mx-auto leading-relaxed px-4">
+        <p className="font-serif italic text-xs sm:text-sm text-[#332D2A]/80 mt-4 max-w-lg mx-auto leading-relaxed px-4">
           “Từng khoảnh khắc ghi dấu một chặng đường chúng mình đã cùng bước qua, để mai này khi nhìn lại, vẫn vẹn nguyên nụ cười rạng rỡ ngày ta chọn nhau.”
         </p>
       </div>
 
-      {/* Editorial Grid */}
+      {/* Editorial Grid: Giữ ảnh gốc tự nhiên, không phủ bộ lọc màu */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
         {gallery.map((item, idx) => (
           <div
             key={idx}
             onClick={() => openLightbox(idx)}
-            className="group relative overflow-hidden rounded-xl bg-white p-2 shadow-sm border border-[#F0D5D8] cursor-pointer transition-all duration-500 hover:shadow-xl hover:-translate-y-1"
+            className="group relative overflow-hidden rounded-xl bg-[#FFFDF8] p-2 shadow-sm border border-[#E9DCD2] cursor-pointer transition-all duration-500 hover:shadow-xl hover:-translate-y-1"
           >
-            <div className="aspect-[3/4] w-full h-full overflow-hidden rounded-lg bg-[#FFF5F3]">
+            <div className="aspect-[3/4] w-full h-full overflow-hidden rounded-lg bg-[#E9DCD2]/30">
               <img
                 src={item.src}
                 alt={item.title}
@@ -63,16 +63,16 @@ export const GallerySection: React.FC = () => {
               />
             </div>
 
-            {/* Hover overlay with Burgundy gradient */}
-            <div className="absolute inset-0 bg-[#8B1E2D]/70 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
-              <span className="text-[10px] uppercase tracking-widest text-[#FFF5F3] font-serif font-semibold">
+            {/* Subtle overlay only on hover */}
+            <div className="absolute inset-0 bg-[#596B4F]/70 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
+              <span className="text-[10px] uppercase tracking-widest text-[#E9DCD2] font-serif font-semibold">
                 {item.tag}
               </span>
               <p className="font-serif text-sm mt-0.5 font-medium">
                 {item.title}
               </p>
-              <div className="mt-2 inline-flex items-center gap-1 text-[11px] text-white">
-                <Eye className="w-3.5 h-3.5" />
+              <div className="mt-2 inline-flex items-center gap-1 text-[11px] text-[#FFFDF8]">
+                <Eye className="w-3.5 h-3.5 text-[#E9DCD2]" />
                 <span>Xem ảnh lớn</span>
               </div>
             </div>
@@ -84,7 +84,7 @@ export const GallerySection: React.FC = () => {
       {selectedIndex !== null && (
         <div
           onClick={closeLightbox}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 select-none animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-[#332D2A]/90 backdrop-blur-md flex items-center justify-center p-4 select-none animate-in fade-in duration-200"
         >
           <button
             onClick={closeLightbox}
@@ -110,7 +110,7 @@ export const GallerySection: React.FC = () => {
               className="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl"
             />
             <div className="mt-4 text-center text-white">
-              <span className="text-xs uppercase tracking-widest text-[#FFF5F3] font-serif">
+              <span className="text-xs uppercase tracking-widest text-[#E9DCD2] font-serif">
                 {gallery[selectedIndex].tag} ({selectedIndex + 1}/{gallery.length})
               </span>
               <h4 className="font-serif text-lg font-normal mt-1">

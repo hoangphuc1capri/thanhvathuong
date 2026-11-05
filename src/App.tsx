@@ -3,6 +3,7 @@ import { WeddingSide, Guest } from './types';
 import { weddingData } from './data/weddingInfo';
 import { fetchGuests } from './utils/api';
 import { getStoredGuests } from './utils/storage';
+import { EnvelopeModal } from './components/EnvelopeModal';
 import { AudioPlayer } from './components/AudioPlayer';
 import { HeroSection } from './components/HeroSection';
 import { FamilySection } from './components/FamilySection';
@@ -13,6 +14,7 @@ import { WishesSection } from './components/WishesSection';
 import { Footer } from './components/Footer';
 import { AdminDashboard } from './components/Admin/AdminDashboard';
 import { AdminLogin } from './components/Admin/AdminLogin';
+import { Mail } from 'lucide-react';
 
 export const App: React.FC = () => {
   const [isAdminView, setIsAdminView] = useState(false);
@@ -20,6 +22,8 @@ export const App: React.FC = () => {
   
   const [currentGuest, setCurrentGuest] = useState<Guest | null>(null);
   const [currentSide, setCurrentSide] = useState<WeddingSide>('bride');
+  const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
+  const [autoPlayMusic, setAutoPlayMusic] = useState(false);
 
   // Check URL pathname, hash, and search params
   useEffect(() => {
@@ -78,6 +82,11 @@ export const App: React.FC = () => {
     setCurrentSide(side);
   }, []);
 
+  const handleOpenEnvelope = () => {
+    setIsEnvelopeOpen(true);
+    setAutoPlayMusic(true);
+  };
+
   const handleLogout = () => {
     sessionStorage.removeItem('thanhvathuong_admin_auth');
     setIsAdminAuth(false);
@@ -113,24 +122,45 @@ export const App: React.FC = () => {
   const isBride = currentSide === 'bride';
 
   return (
-    <div className="min-h-screen vintage-paper text-[#2B1A1D] relative selection:bg-[#8B1E2D] selection:text-white">
+    <div className="min-h-screen bg-cream-paper text-[#332D2A] relative selection:bg-[#596B4F] selection:text-white">
       
       {/* Background Wedding Music Auto-player */}
-      <AudioPlayer />
+      <AudioPlayer autoPlayTrigger={autoPlayMusic} />
 
-      {/* Elegant Header */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#F0D5D8] px-4 py-3 shadow-sm">
+      {/* Opening Envelope Modal (Shows on initial load with wax seal & sound trigger) */}
+      {!isEnvelopeOpen && (
+        <EnvelopeModal
+          guestName={currentGuest?.name}
+          salutation={currentGuest?.salutation}
+          side={currentSide}
+          onOpen={handleOpenEnvelope}
+        />
+      )}
+
+      {/* Header: Nền Trắng kem (#FFFDF8), tên cô dâu chú rể màu Burgundy (#873442) */}
+      <header className="sticky top-0 z-30 bg-[#FFFDF8]/95 backdrop-blur-md border-b border-[#A7AD91]/40 px-4 py-3 shadow-sm">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-[#8B1E2D] font-serif text-lg">囍</span>
-            <span className="font-serif text-[#8B1E2D] text-sm sm:text-base tracking-widest uppercase font-semibold">
-              Võ Văn Thanh & Hoài Thương
+            <span className="text-[#873442] font-serif text-lg">囍</span>
+            <span className="font-serif text-[#873442] text-sm sm:text-base tracking-widest uppercase font-semibold">
+              Văn Thanh & <br></br>Hoài Thương
             </span>
           </div>
 
-          <span className="px-3 py-1 rounded-full text-[11px] font-serif tracking-wider uppercase font-medium bg-[#FFF5F3] text-[#8B1E2D] border border-[#C83E4D]/30">
-            {isBride ? 'Tiệc Nhà Gái' : 'Tiệc Nhà Trai'}
-          </span>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setIsEnvelopeOpen(false)}
+              className="px-3 py-1 rounded-full bg-[#E9DCD2]/70 text-[#596B4F] text-[11px] font-serif tracking-wider uppercase border border-[#A7AD91]/50 flex items-center gap-1 hover:bg-[#E9DCD2] transition-colors"
+              title="Xem lại phong bì thiệp"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#596B4F]" />
+              <span className="hidden sm:inline">Mở Lại Thiệp</span>
+            </button>
+
+            <span className="px-3 py-1 rounded-full text-[11px] font-serif tracking-wider uppercase font-semibold bg-[#596B4F] text-[#FFFDF8]">
+              {isBride ? 'Tiệc Nhà Gái' : 'Tiệc Nhà Trai'}
+            </span>
+          </div>
         </div>
       </header>
 
@@ -147,15 +177,15 @@ export const App: React.FC = () => {
       {/* Dedicated Event Details */}
       <section className="py-14 px-4 max-w-4xl mx-auto">
         <div className="text-center mb-8">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-[#C83E4D] font-serif font-semibold mb-2">
+          <p className="text-[11px] uppercase tracking-[0.3em] text-[#596B4F] font-serif font-semibold mb-2">
             {isBride ? 'Thông Tin Lễ Vu Quy' : 'Thông Tin Lễ Thành Hôn'}
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#8B1E2D] font-normal">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#873442] font-normal">
             Thời Gian & Địa Điểm
           </h2>
-          <div className="w-12 h-[1.5px] bg-[#C83E4D]/50 mx-auto mt-3" />
+          <div className="w-12 h-[1.5px] bg-[#596B4F]/50 mx-auto mt-3" />
 
-          <p className="font-serif italic text-xs sm:text-sm text-[#6B5458] mt-4 max-w-lg mx-auto leading-relaxed px-4">
+          <p className="font-serif italic text-xs sm:text-sm text-[#332D2A]/80 mt-4 max-w-lg mx-auto leading-relaxed px-4">
             “Hạnh phúc trọn vẹn nhất trong ngày vui chính là được đón nhận sự hiện diện, nụ cười và lời chúc phúc từ những người thân thương nhất.”
           </p>
         </div>
@@ -169,7 +199,7 @@ export const App: React.FC = () => {
       {/* Photo Gallery Section */}
       <GallerySection />
 
-      {/* Real Wishes Section (No Mock Wishes) */}
+      {/* Real Wishes Section */}
       <WishesSection initialGuestName={currentGuest?.name} />
 
       {/* Footer */}

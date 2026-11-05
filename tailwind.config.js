@@ -7,21 +7,20 @@ export default {
   theme: {
     extend: {
       colors: {
+        cream: '#FFFDF8',        // 60% Trắng kem (Màu nền chính)
+        moss: {
+          DEFAULT: '#596B4F',    // 25% Xanh rêu (Màu phụ)
+          dark: '#3F4F37',       // Xanh rêu đậm (Footer)
+          light: '#728567',
+        },
         burgundy: {
-          DEFAULT: '#8B1E2D',
-          dark: '#68131F',
-          light: '#A82A3A',
+          DEFAULT: '#873442',    // 10% Burgundy (Màu nhấn chính)
+          dark: '#682430',
+          light: '#A34656',
         },
-        roseAccent: {
-          DEFAULT: '#C83E4D',
-          light: '#E26371',
-          dark: '#A32B39',
-          soft: '#F7D4D8'
-        },
-        roseWhite: '#FFF5F3',
-        pureWhite: '#FFFFFF',
-        textDark: '#2B1A1D',
-        textMuted: '#6B5458',
+        champagne: '#E9DCD2',    // 5% Be champagne (Nền phụ)
+        olive: '#A7AD91',        // Olive nhạt (Trang trí)
+        charcoal: '#332D2A',     // Nâu than (Nội dung chữ)
       },
       fontFamily: {
         serif: ['"Playfair Display"', 'Georgia', 'serif'],

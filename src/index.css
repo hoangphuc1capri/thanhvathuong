@@ -7,29 +7,36 @@
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
+  body {
+    background-color: #FFFDF8;
+    color: #332D2A;
+  }
 }
 
-/* Background Texture: Trắng Hồng (#FFF5F3) */
-.vintage-paper {
-  background-color: #FFF5F3;
+/* Warm Cream Background Texture */
+.bg-cream-paper {
+  background-color: #FFFDF8;
   background-image: 
-    radial-gradient(#C83E4D 0.3px, transparent 0.3px),
-    radial-gradient(#8B1E2D 0.2px, #FFF5F3 0.2px);
+    radial-gradient(#A7AD91 0.4px, transparent 0.4px),
+    radial-gradient(#596B4F 0.25px, #FFFDF8 0.25px);
   background-size: 32px 32px;
   background-position: 0 0, 16px 16px;
 }
 
-/* Rose Hairline Borders */
-.rose-border {
-  border: 1px solid rgba(200, 62, 77, 0.25);
+/* Wax Seal Pulsing */
+@keyframes waxPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 25px -5px rgba(135, 52, 66, 0.45);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px -5px rgba(135, 52, 66, 0.65);
+  }
 }
 
-.burgundy-gradient {
-  background: linear-gradient(135deg, #8B1E2D 0%, #A82A3A 50%, #68131F 100%);
-}
-
-.rose-gradient {
-  background: linear-gradient(135deg, #C83E4D 0%, #E26371 100%);
+.wax-seal-pulse {
+  animation: waxPulse 2.5s infinite ease-in-out;
 }
 
 /* Custom scrollbar */
@@ -37,9 +44,9 @@
   width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #FFF5F3;
+  background: #FFFDF8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C83E4D;
+  background: #596B4F;
   border-radius: 3px;
 }
