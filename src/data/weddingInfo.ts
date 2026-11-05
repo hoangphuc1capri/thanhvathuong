@@ -73,13 +73,13 @@ export const weddingData = {
       year: '2026',
       fullDateStr: '11:30 - Chủ Nhật, 13 Tháng 12, 2026',
       timestamp: '2026-12-13T11:30:00+07:00',
-      venueName: 'Nhà Hàng Tiệc Cưới Hoa Viên Ngọc Bích',
+      venueName: 'Tư Gia Nhà Trai',
       address: 'Thôn Lâm Phú, Xã Lâm Sơn, Tỉnh Khánh Hòa',
-      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Nhà+Hàng+tiệc+cưới+Hoa+Viên+Ngọc+Bích+Lâm+Phú+Lâm+Sơn',
+      googleMapsUrl: "https://www.google.com/maps/place/11%C2%B048'36.3%22N+108%C2%B043'37.0%22E/@11.8100936,108.7269332,21z/data=!4m4!3m3!8m2!3d11.8100936!4d108.7269332",
       contactPerson: 'Chị Trâm (Đại diện Nhà Trai)',
       contactPhone: '0961561928',
-      parkingNote: 'Nhà hàng có bãi giữ xe ô tô và xe máy riêng biệt, rộng rãi, có nhân viên an ninh bảo vệ đón tiếp chu đáo.',
-      directionsNote: 'Nằm ngay trung tâm Thôn Lâm Phú, trục đường chính xã Lâm Sơn, biển hiệu Hoa Viên Ngọc Bích lớn dễ nhận diện.',
+      parkingNote: 'Khuôn viên tư gia có bãi đỗ xe máy và xe ô tô rộng rãi, có người hướng dẫn và sắp xếp xe chu đáo.',
+      directionsNote: 'Vị trí tại Thôn Lâm Phú, Xã Lâm Sơn. Quý khách có thể bấm nút Xem Bản Đồ / Chỉ Đường để dẫn đường chính xác.',
       image: '/photos/T_495.jpg'
     } as EventInfo
   },

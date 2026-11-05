@@ -177,7 +177,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
             <p className="font-serif text-2xl sm:text-3xl font-bold text-vintage-ruby mt-2">
               {groomCount}
             </p>
-            <p className="text-[11px] text-vintage-textMuted mt-1">Hoa Viên Ngọc Bích, Lâm Sơn, Khánh Hòa</p>
+            <p className="text-[11px] text-vintage-textMuted mt-1">Tư Gia Nhà Trai, Lâm Sơn, Khánh Hòa</p>
           </div>
         </div>
 

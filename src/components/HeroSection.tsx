@@ -98,7 +98,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {isBride ? 'Thứ Bảy, 12 Tháng 12 Năm 2026' : 'Chủ Nhật, 13 Tháng 12 Năm 2026'}
         </p>
         <p className="text-[11px] font-serif italic text-[#596B4F] mt-1 font-medium">
-          {isBride ? '✦ Tư Gia Nhà Gái — Tà Hine, Lâm Đồng ✦' : '✦ Nhà Hàng Hoa Viên Ngọc Bích — Khánh Hòa ✦'}
+          {isBride ? '✦ Tư Gia Nhà Gái — Tà Hine, Lâm Đồng ✦' : '✦ Tư Gia Nhà Trai — Lâm Sơn, Khánh Hòa ✦'}
         </p>
       </div>
 

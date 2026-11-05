@@ -32,7 +32,7 @@ export interface EventInfo {
   year: string;            // "2026"
   fullDateStr: string;     // "11:30 - Thứ Bảy, 12 Tháng 12, 2026"
   timestamp: string;       // ISO date for countdown
-  venueName: string;       // "Tư gia Nhà Gái" hoặc "Nhà Hàng Tiệc Cưới Hoa Viên Ngọc Bích"
+  venueName: string;       // "Tư gia Nhà Gái" hoặc "Tư gia Nhà Trai"
   address: string;         // Địa chỉ chi tiết
   googleMapsUrl: string;   // Link Google Maps
   contactPerson: string;   // "Tuấn (Em trai cô dâu)" hoặc "Chị Trâm (Đại diện Nhà Trai)"

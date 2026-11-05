@@ -22,9 +22,9 @@ Trang thiệp mời được tách riêng hoàn toàn, không gộp chung và kh
 * **Đường dẫn xem:** `/nha-trai` (hoặc `?side=groom` hoặc link riêng của khách Nhà Trai).
 * **Đại diện:** Thân phụ **Võ Minh Tâm** & Thân mẫu **Lữ Thị Vân**.
 * **Thời gian:** 11h30 - Chủ Nhật, Ngày 13/12/2026.
-* **Địa điểm:** Nhà Hàng Tiệc Cưới Hoa Viên Ngọc Bích - Thôn Lâm Phú, Xã Lâm Sơn, Tỉnh Khánh Hòa.
+* **Địa điểm:** Tư Gia Nhà Trai - Thôn Lâm Phú, Xã Lâm Sơn, Tỉnh Khánh Hòa.
 * **Người liên hệ:** Chị Trâm - `0961561928` (có nút gọi ngay).
-* **Bản đồ Google Maps & Thêm vào lịch:** Dẫn đường đến sảnh tiệc Hoa Viên Ngọc Bích.
+* **Bản đồ Google Maps & Thêm vào lịch:** Dẫn đường đến Tư Gia Nhà Trai.
 * **Đếm ngược:** Đếm ngược đến ngày 13/12/2026.
 
 ---
