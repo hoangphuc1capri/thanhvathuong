@@ -98,7 +98,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="relative rounded-t-[140px] rounded-b-2xl overflow-hidden shadow-2xl border-4 border-white/90 vintage-border bg-white p-2">
           <div className="rounded-t-[132px] rounded-b-xl overflow-hidden aspect-[3/4] relative group">
             <img
-              src="/photos/T_35.jpg"
+              src="/photos/hero_cover.jpg"
               alt="Võ Văn Thanh & Phùng Thị Hoài Thương"
               className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
             />

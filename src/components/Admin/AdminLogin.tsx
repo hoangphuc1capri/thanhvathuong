@@ -96,3 +96,4 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onSuccess, onBackToHome 
     </div>
   );
 };
+

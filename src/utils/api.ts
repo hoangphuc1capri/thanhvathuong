@@ -101,3 +101,4 @@ export async function likeWish(id: string): Promise<void> {
     console.error('Failed to like wish in Neon DB:', e);
   }
 }
+
