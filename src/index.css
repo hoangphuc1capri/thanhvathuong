@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Vintage Paper & Indochine Textures */
+.vintage-pattern {
+  background-color: #FAF7F2;
+  background-image: radial-gradient(#284E3A 0.5px, transparent 0.5px), radial-gradient(#C59B27 0.5px, #FAF7F2 0.5px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  background-opacity: 0.04;
+}
+
+.vintage-border {
+  border: 1px solid rgba(197, 155, 39, 0.35);
+  box-shadow: inset 0 0 0 4px #FAF7F2, inset 0 0 0 5px rgba(197, 155, 39, 0.25);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #A27618 0%, #C59B27 50%, #8C6412 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Wax Seal Pulsing Effect */
+@keyframes waxPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 25px -5px rgba(155, 34, 38, 0.5);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px -5px rgba(155, 34, 38, 0.7);
+  }
+}
+
+.wax-seal-pulse {
+  animation: waxPulse 2.5s infinite ease-in-out;
+}
+
+/* Floating animation */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: floatGentle 4s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F5EFEB;
+}
+::-webkit-scrollbar-thumb {
+  background: #C59B27;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #284E3A;
+}
+
