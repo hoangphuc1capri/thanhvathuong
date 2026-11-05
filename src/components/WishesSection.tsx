@@ -16,7 +16,6 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ initialGuestName =
 
   useEffect(() => {
     fetchWishes().then((data) => {
-      // Filter out any mock wishes
       const realWishes = data.filter((w) => !['w-1', 'w-2', 'w-3'].includes(w.id));
       setWishes(realWishes);
     });
@@ -64,23 +63,23 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ initialGuestName =
 
   return (
     <section className="py-14 px-4 max-w-3xl mx-auto">
-      <div className="bg-white rounded-2xl p-6 sm:p-10 shadow-lg border border-[#C49E58]/40">
+      <div className="bg-white rounded-2xl p-6 sm:p-10 shadow-lg border border-[#F0D5D8]">
         
         {/* Header */}
         <div className="text-center mb-8">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-[#A88438] font-serif font-semibold mb-2">
+          <p className="text-[11px] uppercase tracking-[0.3em] text-[#C83E4D] font-serif font-semibold mb-2">
             Sổ Lưu Bút
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#1E3327] font-normal">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#8B1E2D] font-normal">
             Gửi Lời Chúc Phúc
           </h2>
-          <div className="w-12 h-[1px] bg-[#C49E58]/50 mx-auto mt-3" />
+          <div className="w-12 h-[1.5px] bg-[#C83E4D]/50 mx-auto mt-3" />
         </div>
 
         {/* Wish Form */}
         <form onSubmit={handleSendWish} className="space-y-4 mb-8">
           <div>
-            <label className="block text-xs font-serif font-medium text-[#1E3327] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-serif font-semibold text-[#8B1E2D] uppercase tracking-wider mb-1.5">
               Tên của bạn:
             </label>
             <input
@@ -89,12 +88,12 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ initialGuestName =
               value={authorName}
               onChange={(e) => setAuthorName(e.target.value)}
               placeholder="Ví dụ: Bạn Tuấn, Gia đình Bác Ba..."
-              className="w-full px-4 py-2.5 rounded-xl border border-[#C49E58]/40 focus:outline-none focus:ring-1 focus:ring-[#2A4436] bg-[#FAF8F5] text-sm font-serif"
+              className="w-full px-4 py-2.5 rounded-xl border border-[#F0D5D8] focus:outline-none focus:ring-2 focus:ring-[#8B1E2D] bg-[#FFF5F3] text-sm font-serif text-[#2B1A1D]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-serif font-medium text-[#1E3327] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-serif font-semibold text-[#8B1E2D] uppercase tracking-wider mb-1.5">
               Lời chúc gửi đến dâu rể:
             </label>
             <textarea
@@ -103,7 +102,7 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ initialGuestName =
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="Nhập lời chúc chân thành của bạn tại đây..."
-              className="w-full px-4 py-2.5 rounded-xl border border-[#C49E58]/40 focus:outline-none focus:ring-1 focus:ring-[#2A4436] bg-[#FAF8F5] text-sm font-serif resize-none"
+              className="w-full px-4 py-2.5 rounded-xl border border-[#F0D5D8] focus:outline-none focus:ring-2 focus:ring-[#8B1E2D] bg-[#FFF5F3] text-sm font-serif text-[#2B1A1D] resize-none"
             />
           </div>
 
@@ -114,7 +113,7 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ initialGuestName =
                 key={i}
                 type="button"
                 onClick={() => setContent(msg)}
-                className="text-[11px] px-2.5 py-1 rounded-full bg-[#FAF8F5] hover:bg-[#E8DFD3] text-[#6B635B] hover:text-[#1E3327] border border-[#C49E58]/20 transition-colors font-serif"
+                className="text-[11px] px-2.5 py-1 rounded-full bg-[#FFF5F3] hover:bg-[#F0D5D8] text-[#8B1E2D] border border-[#F0D5D8] transition-colors font-serif"
               >
                 + {msg}
               </button>
@@ -124,23 +123,23 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ initialGuestName =
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3 px-6 rounded-xl bg-[#8B263E] hover:bg-[#721F32] text-white font-serif text-sm tracking-wider uppercase font-medium shadow-md flex items-center justify-center gap-2 transition-all group"
+            className="w-full py-3 px-6 rounded-xl bg-[#8B1E2D] hover:bg-[#68131F] text-white font-serif text-sm tracking-wider uppercase font-semibold shadow-md flex items-center justify-center gap-2 transition-all group"
           >
             <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             <span>Gửi Lời Chúc Mừng</span>
-            <Sparkles className="w-4 h-4 text-[#E8D5B5]" />
+            <Sparkles className="w-4 h-4 text-[#FFF5F3]" />
           </button>
         </form>
 
         {/* Wishes List */}
-        <div className="pt-6 border-t border-[#C49E58]/20">
-          <h4 className="text-xs uppercase tracking-widest font-serif font-semibold text-[#1E3327] mb-4 text-center">
+        <div className="pt-6 border-t border-[#F0D5D8]">
+          <h4 className="text-xs uppercase tracking-widest font-serif font-semibold text-[#8B1E2D] mb-4 text-center">
             {wishes.length > 0 ? `Lời Chúc Từ Người Thân & Bạn Bè (${wishes.length})` : 'Lời Chúc Mừng'}
           </h4>
 
           {wishes.length === 0 ? (
-            <div className="py-8 text-center bg-[#FAF8F5] rounded-xl border border-dashed border-[#C49E58]/30 p-6">
-              <p className="text-sm font-serif italic text-[#8C827A]">
+            <div className="py-8 text-center bg-[#FFF5F3] rounded-xl border border-dashed border-[#F0D5D8] p-6">
+              <p className="text-sm font-serif italic text-[#6B5458]">
                 Chưa có lời chúc nào. Hãy là người đầu tiên gửi lời chúc phúc đến Văn Thanh & Hoài Thương nhé! ✨
               </p>
             </div>
@@ -153,17 +152,17 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ initialGuestName =
                 return (
                   <div
                     key={wish.id}
-                    className="p-4 rounded-xl bg-[#FAF8F5] border border-[#C49E58]/20 flex items-start justify-between gap-3"
+                    className="p-4 rounded-xl bg-[#FFF5F3] border border-[#F0D5D8] flex items-start justify-between gap-3"
                   >
                     <div>
-                      <h5 className="font-serif font-bold text-sm text-[#1E3327]">
+                      <h5 className="font-serif font-bold text-sm text-[#8B1E2D]">
                         {wish.guestName}
                       </h5>
-                      <p className="text-xs sm:text-sm text-[#524B45] font-serif mt-1 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#2B1A1D] font-serif mt-1 leading-relaxed">
                         {wish.content}
                       </p>
                       {dateStr && (
-                        <span className="text-[10px] text-[#8C827A] font-serif mt-1.5 inline-block">
+                        <span className="text-[10px] text-[#6B5458] font-serif mt-1.5 inline-block">
                           {dateStr}
                         </span>
                       )}
@@ -171,7 +170,7 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ initialGuestName =
 
                     <button
                       onClick={() => handleLike(wish.id)}
-                      className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-[#8B263E] border border-[#8B263E]/30 hover:bg-[#8B263E] hover:text-white transition-all text-xs font-serif shadow-sm flex-shrink-0"
+                      className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-white text-[#8B1E2D] border border-[#C83E4D]/30 hover:bg-[#8B1E2D] hover:text-white transition-all text-xs font-serif shadow-sm flex-shrink-0"
                     >
                       <Heart className="w-3.5 h-3.5 fill-current" />
                       <span>{wish.likes}</span>

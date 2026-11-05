@@ -113,26 +113,22 @@ export const App: React.FC = () => {
   const isBride = currentSide === 'bride';
 
   return (
-    <div className="min-h-screen vintage-paper text-[#2D2825] relative selection:bg-[#2A4436] selection:text-white">
+    <div className="min-h-screen vintage-paper text-[#2B1A1D] relative selection:bg-[#8B1E2D] selection:text-white">
       
       {/* Background Wedding Music Auto-player */}
       <AudioPlayer />
 
       {/* Elegant Header */}
-      <header className="sticky top-0 z-30 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#C49E58]/30 px-4 py-3">
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#F0D5D8] px-4 py-3 shadow-sm">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-[#8B263E] font-serif text-lg">囍</span>
-            <span className="font-serif text-[#1E3327] text-sm sm:text-base tracking-widest uppercase">
+            <span className="text-[#8B1E2D] font-serif text-lg">囍</span>
+            <span className="font-serif text-[#8B1E2D] text-sm sm:text-base tracking-widest uppercase font-semibold">
               Võ Văn Thanh & Hoài Thương
             </span>
           </div>
 
-          <span className={`px-3 py-0.5 rounded-full text-[11px] font-serif tracking-wider uppercase border ${
-            isBride 
-              ? 'bg-[#2A4436]/10 text-[#2A4436] border-[#2A4436]/30' 
-              : 'bg-[#8B263E]/10 text-[#8B263E] border-[#8B263E]/30'
-          }`}>
+          <span className="px-3 py-1 rounded-full text-[11px] font-serif tracking-wider uppercase font-medium bg-[#FFF5F3] text-[#8B1E2D] border border-[#C83E4D]/30">
             {isBride ? 'Tiệc Nhà Gái' : 'Tiệc Nhà Trai'}
           </span>
         </div>
@@ -151,15 +147,15 @@ export const App: React.FC = () => {
       {/* Dedicated Event Details */}
       <section className="py-14 px-4 max-w-4xl mx-auto">
         <div className="text-center mb-8">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-[#A88438] font-serif font-semibold mb-2">
+          <p className="text-[11px] uppercase tracking-[0.3em] text-[#C83E4D] font-serif font-semibold mb-2">
             {isBride ? 'Thông Tin Lễ Vu Quy' : 'Thông Tin Lễ Thành Hôn'}
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#1E3327] font-normal">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#8B1E2D] font-normal">
             Thời Gian & Địa Điểm
           </h2>
-          <div className="w-12 h-[1px] bg-[#C49E58]/50 mx-auto mt-3" />
+          <div className="w-12 h-[1.5px] bg-[#C83E4D]/50 mx-auto mt-3" />
 
-          <p className="font-serif italic text-xs sm:text-sm text-[#6B635B] mt-4 max-w-lg mx-auto leading-relaxed px-4">
+          <p className="font-serif italic text-xs sm:text-sm text-[#6B5458] mt-4 max-w-lg mx-auto leading-relaxed px-4">
             “Hạnh phúc trọn vẹn nhất trong ngày vui chính là được đón nhận sự hiện diện, nụ cười và lời chúc phúc từ những người thân thương nhất.”
           </p>
         </div>

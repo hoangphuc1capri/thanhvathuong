@@ -72,23 +72,23 @@ export const AudioPlayer: React.FC = () => {
           title={isPlaying ? "Tạm dừng nhạc" : "Bật nhạc cưới"}
           className={`group flex items-center gap-2.5 px-3.5 py-2 rounded-full backdrop-blur-md shadow-lg transition-all duration-300 border ${
             isPlaying
-              ? 'bg-[#2A4436]/90 text-[#E8D5B5] border-[#C49E58]/50 shadow-[#2A4436]/20'
-              : 'bg-white/90 text-[#6B635B] border-[#C49E58]/30 hover:text-[#2A4436]'
+              ? 'bg-[#8B1E2D]/95 text-white border-[#C83E4D] shadow-[#8B1E2D]/30'
+              : 'bg-white/95 text-[#8B1E2D] border-[#F0D5D8] hover:border-[#C83E4D]'
           }`}
         >
           {/* Animated sound bars */}
           {isPlaying ? (
             <div className="flex items-end gap-0.5 h-3.5">
-              <span className="w-0.5 bg-[#C49E58] rounded-full animate-[bounce_1s_infinite_100ms] h-full" />
-              <span className="w-0.5 bg-[#C49E58] rounded-full animate-[bounce_1s_infinite_300ms] h-2/3" />
-              <span className="w-0.5 bg-[#C49E58] rounded-full animate-[bounce_1s_infinite_200ms] h-4/5" />
-              <span className="w-0.5 bg-[#C49E58] rounded-full animate-[bounce_1s_infinite_400ms] h-1/2" />
+              <span className="w-0.5 bg-[#FFF5F3] rounded-full animate-[bounce_1s_infinite_100ms] h-full" />
+              <span className="w-0.5 bg-[#FFF5F3] rounded-full animate-[bounce_1s_infinite_300ms] h-2/3" />
+              <span className="w-0.5 bg-[#FFF5F3] rounded-full animate-[bounce_1s_infinite_200ms] h-4/5" />
+              <span className="w-0.5 bg-[#FFF5F3] rounded-full animate-[bounce_1s_infinite_400ms] h-1/2" />
             </div>
           ) : (
-            <VolumeX className="w-4 h-4 text-[#8C827A]" />
+            <VolumeX className="w-4 h-4 text-[#8B1E2D]" />
           )}
 
-          <span className="text-[11px] font-serif tracking-wider uppercase font-medium">
+          <span className="text-[11px] font-serif tracking-wider uppercase font-semibold">
             {isPlaying ? 'Nhạc Cưới' : 'Bật Nhạc'}
           </span>
         </button>

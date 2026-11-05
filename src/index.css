@@ -9,41 +9,27 @@
   }
 }
 
-/* Warm Artistic Paper Texture */
+/* Background Texture: Trắng Hồng (#FFF5F3) */
 .vintage-paper {
-  background-color: #FAF8F5;
+  background-color: #FFF5F3;
   background-image: 
-    radial-gradient(#C49E58 0.4px, transparent 0.4px),
-    radial-gradient(#2A4436 0.3px, #FAF8F5 0.3px);
-  background-size: 28px 28px;
-  background-position: 0 0, 14px 14px;
+    radial-gradient(#C83E4D 0.3px, transparent 0.3px),
+    radial-gradient(#8B1E2D 0.2px, #FFF5F3 0.2px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
 }
 
-/* Classic Double Hairline Borders */
-.vintage-frame {
-  border: 1px solid rgba(196, 158, 88, 0.4);
-  position: relative;
+/* Rose Hairline Borders */
+.rose-border {
+  border: 1px solid rgba(200, 62, 77, 0.25);
 }
 
-.vintage-frame::before {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border: 1px solid rgba(196, 158, 88, 0.2);
-  pointer-events: none;
+.burgundy-gradient {
+  background: linear-gradient(135deg, #8B1E2D 0%, #A82A3A 50%, #68131F 100%);
 }
 
-/* Arch Card Style */
-.arch-top {
-  border-top-left-radius: 180px;
-  border-top-right-radius: 180px;
-}
-
-/* Gold foil effect text */
-.gold-foil {
-  background: linear-gradient(135deg, #A88438 0%, #D4AF37 50%, #99732B 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.rose-gradient {
+  background: linear-gradient(135deg, #C83E4D 0%, #E26371 100%);
 }
 
 /* Custom scrollbar */
@@ -51,9 +37,9 @@
   width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF8F5;
+  background: #FFF5F3;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C49E58;
+  background: #C83E4D;
   border-radius: 3px;
 }

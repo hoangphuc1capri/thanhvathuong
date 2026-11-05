@@ -7,34 +7,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        vintage: {
-          green: '#284E3A',
-          deepGreen: '#183426',
-          lightGreen: '#EBF2EE',
-          cream: '#FDFBF7',
-          warmBg: '#F5EFEB',
-          gold: '#C59B27',
-          goldLight: '#E8D294',
-          ruby: '#9B2226',
-          deepRuby: '#671417',
-          pastelPink: '#F3D5D8',
-          pastelBeige: '#EFE7DA',
-          pastelBlue: '#CFE0EB',
-          textMain: '#2D2825',
-          textMuted: '#6B645E'
-        }
+        burgundy: {
+          DEFAULT: '#8B1E2D',
+          dark: '#68131F',
+          light: '#A82A3A',
+        },
+        roseAccent: {
+          DEFAULT: '#C83E4D',
+          light: '#E26371',
+          dark: '#A32B39',
+          soft: '#F7D4D8'
+        },
+        roseWhite: '#FFF5F3',
+        pureWhite: '#FFFFFF',
+        textDark: '#2B1A1D',
+        textMuted: '#6B5458',
       },
       fontFamily: {
         serif: ['"Playfair Display"', 'Georgia', 'serif'],
         cursive: ['"Great Vibes"', 'cursive'],
         sans: ['"Be Vietnam Pro"', 'sans-serif'],
       },
-      boxShadow: {
-        'envelope': '0 20px 40px -15px rgba(24, 52, 38, 0.25)',
-        'card-soft': '0 10px 30px -5px rgba(45, 40, 37, 0.08)',
-      }
     },
   },
   plugins: [],
 }
-
