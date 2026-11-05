@@ -92,10 +92,10 @@ export async function likeWish(id: string): Promise<void> {
   saveStoredWishes(localWishes);
 
   try {
-    await fetch('/api/wishes/like', {
+    await fetch('/api/wishes?action=like', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id })
+      body: JSON.stringify({ id, action: 'like' })
     });
   } catch (e) {
     console.error('Failed to like wish in Neon DB:', e);

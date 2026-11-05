@@ -105,6 +105,10 @@ function neonApiPlugin() {
         if (req.method === 'POST' && url.pathname === '/api/wishes') {
           try {
             const b = await getBody();
+            if (url.searchParams.get('action') === 'like' || b.action === 'like') {
+              await sql`UPDATE wishes SET likes = likes + 1 WHERE id = ${b.id};`;
+              return sendJson({ success: true });
+            }
             await sql`
               INSERT INTO wishes (id, guest_name, content, likes, side, created_at)
               VALUES (${b.id}, ${b.guestName}, ${b.content}, ${b.likes || 1}, ${b.side || null}, ${b.createdAt || Date.now()})

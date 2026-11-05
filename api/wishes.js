@@ -1,0 +1,48 @@
+import { neon } from '@neondatabase/serverless';
+
+const DATABASE_URL = process.env.DATABASE_URL || 'postgresql://neondb_owner:npg_zBh2Gfla9vDp@ep-bold-heart-a13kxcsv-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require';
+const sql = neon(DATABASE_URL);
+
+export default async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(204).end();
+  }
+
+  if (req.method === 'GET') {
+    try {
+      const rows = await sql`
+        SELECT id, guest_name as "guestName", content, likes, side, created_at as "createdAt"
+        FROM wishes
+        ORDER BY created_at DESC;
+      `;
+      return res.status(200).json(rows);
+    } catch (err) {
+      return res.status(500).json({ error: err.message });
+    }
+  }
+
+  if (req.method === 'POST') {
+    try {
+      const b = req.body;
+      if (req.query.action === 'like' || b.action === 'like') {
+        await sql`UPDATE wishes SET likes = likes + 1 WHERE id = ${b.id};`;
+        return res.status(200).json({ success: true });
+      }
+
+      await sql`
+        INSERT INTO wishes (id, guest_name, content, likes, side, created_at)
+        VALUES (${b.id}, ${b.guestName}, ${b.content}, ${b.likes || 1}, ${b.side || null}, ${b.createdAt || Date.now()})
+        ON CONFLICT (id) DO NOTHING;
+      `;
+      return res.status(200).json({ success: true, wish: b });
+    } catch (err) {
+      return res.status(500).json({ error: err.message });
+    }
+  }
+
+  return res.status(405).json({ error: 'Method Not Allowed' });
+}

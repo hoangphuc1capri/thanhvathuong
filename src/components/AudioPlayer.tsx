@@ -10,7 +10,7 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ autoPlayTrigger }) => 
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   // Audio source file
-  const audioSrc = "/wedding-music.m4a";
+  const audioSrc = "/wedding-music2.m4a";
 
   const tryPlay = () => {
     if (!audioRef.current) return;
