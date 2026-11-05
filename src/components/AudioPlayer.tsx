@@ -6,7 +6,7 @@ export const AudioPlayer: React.FC = () => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   // Background wedding song
-  const audioSrc = "/wedding-music.m4a";
+  const audioSrc = "/wedding-music2.m4a";
 
   const startPlayback = () => {
     if (!audioRef.current) return;

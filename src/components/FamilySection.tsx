@@ -13,7 +13,7 @@ export const FamilySection: React.FC<FamilySectionProps> = ({ side }) => {
   return (
     <section className="py-14 px-4 max-w-4xl mx-auto">
       {/* Section Header */}
-      <div className="text-center mb-12">
+      <div className="text-center mb-10">
         <p className="text-[11px] uppercase tracking-[0.3em] text-[#A88438] font-serif font-semibold mb-2">
           Hai Bên Gia Đình
         </p>
@@ -21,6 +21,10 @@ export const FamilySection: React.FC<FamilySectionProps> = ({ side }) => {
           {isBride ? 'Đại Diện Gia Đình Nhà Gái' : 'Đại Diện Gia Đình Nhà Trai'}
         </h2>
         <div className="w-12 h-[1px] bg-[#C49E58]/50 mx-auto mt-3" />
+
+        <p className="font-serif italic text-xs sm:text-sm text-[#6B635B] mt-4 max-w-lg mx-auto leading-relaxed px-4">
+          “Hôn nhân đơm hoa từ tình yêu lứa đôi và kết trái bằng sự gắn bó, đồng lòng vun đắp của hai gia đình.”
+        </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">

@@ -40,6 +40,10 @@ export const GallerySection: React.FC = () => {
           Album Ảnh Cưới
         </h2>
         <div className="w-12 h-[1px] bg-[#C49E58]/50 mx-auto mt-3" />
+
+        <p className="font-serif italic text-xs sm:text-sm text-[#6B635B] mt-4 max-w-lg mx-auto leading-relaxed px-4">
+          “Từng khoảnh khắc ghi dấu một chặng đường chúng mình đã cùng bước qua, để mai này khi nhìn lại, vẫn vẹn nguyên nụ cười rạng rỡ ngày ta chọn nhau.”
+        </p>
       </div>
 
       {/* Editorial Grid */}

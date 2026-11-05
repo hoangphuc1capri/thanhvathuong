@@ -106,6 +106,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Poetic quote beneath the photo */}
+        <p className="font-serif italic text-xs sm:text-sm text-[#6B635B] mt-5 px-4 leading-relaxed max-w-sm mx-auto">
+          “Gặp được người mình muốn chở che suốt cuộc đời, đó là duyên phận. Được cùng người ấy nắm tay bước vào lễ đường, đó là hạnh phúc trọn vẹn.”
+        </p>
       </div>
 
       {/* Personalized Invitation Note (If guest is specified) */}

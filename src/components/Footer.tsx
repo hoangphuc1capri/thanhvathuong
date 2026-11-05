@@ -17,7 +17,11 @@ export const Footer: React.FC = () => {
           Văn Thanh & Hoài Thương
         </h3>
 
-        <p className="text-xs sm:text-sm text-vintage-cream/80 max-w-sm mx-auto leading-relaxed italic">
+        <p className="font-serif italic text-xs sm:text-sm text-vintage-goldLight/90 max-w-sm mx-auto leading-relaxed pt-1">
+          “Nguyện cùng nhau già đi, cùng nhau đón những sớm mai an yên và sẻ chia mọi ngọt bùi của cuộc đời.”
+        </p>
+
+        <p className="text-xs sm:text-sm text-vintage-cream/80 max-w-sm mx-auto leading-relaxed italic pt-2">
           Cảm ơn quý khách đã luôn yêu thương, đồng hành và là một phần đặc biệt trong ngày trọng đại của chúng em!
         </p>
 

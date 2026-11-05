@@ -158,6 +158,10 @@ export const App: React.FC = () => {
             Thời Gian & Địa Điểm
           </h2>
           <div className="w-12 h-[1px] bg-[#C49E58]/50 mx-auto mt-3" />
+
+          <p className="font-serif italic text-xs sm:text-sm text-[#6B635B] mt-4 max-w-lg mx-auto leading-relaxed px-4">
+            “Hạnh phúc trọn vẹn nhất trong ngày vui chính là được đón nhận sự hiện diện, nụ cười và lời chúc phúc từ những người thân thương nhất.”
+          </p>
         </div>
 
         <EventCard event={currentEvent} isPrimary={true} />
