@@ -30,13 +30,51 @@
     box-shadow: 0 10px 25px -5px rgba(135, 52, 66, 0.45);
   }
   50% {
-    transform: scale(1.05);
-    box-shadow: 0 15px 35px -5px rgba(135, 52, 66, 0.65);
+    transform: scale(1.06);
+    box-shadow: 0 16px 36px -4px rgba(135, 52, 66, 0.7);
   }
 }
 
 .wax-seal-pulse {
-  animation: waxPulse 2.5s infinite ease-in-out;
+  animation: waxPulse 2.2s infinite ease-in-out;
+}
+
+/* 3D Envelope Helpers */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-x-0 {
+  transform: rotateX(0deg);
+}
+
+.-rotate-x-180 {
+  transform: rotateX(-180deg);
+}
+
+.rotate-x-180 {
+  transform: rotateX(180deg);
+}
+
+@keyframes floatEnvelope {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.envelope-float {
+  animation: floatEnvelope 4s ease-in-out infinite;
 }
 
 /* Custom scrollbar */

@@ -127,12 +127,13 @@ export const App: React.FC = () => {
       {/* Background Wedding Music Auto-player */}
       <AudioPlayer autoPlayTrigger={autoPlayMusic} />
 
-      {/* Opening Envelope Modal (Shows on initial load with wax seal & sound trigger) */}
+      {/* Opening Envelope Modal (Shows on initial load with realistic 3D envelope, wax seal & sound trigger) */}
       {!isEnvelopeOpen && (
         <EnvelopeModal
           guestName={currentGuest?.name}
           salutation={currentGuest?.salutation}
           side={currentSide}
+          onStartOpen={() => setAutoPlayMusic(true)}
           onOpen={handleOpenEnvelope}
         />
       )}
