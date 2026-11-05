@@ -141,6 +141,9 @@ export default defineConfig({
   plugins: [react(), neonApiPlugin()],
   server: {
     port: 3000,
-    host: true
+    host: true,
+    watch: {
+      ignored: ['**/*.m4a', '**/*.mp3', '**/*.jpg', '**/*.jpeg']
+    }
   }
 });
