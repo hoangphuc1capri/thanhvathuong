@@ -60,7 +60,7 @@ export const FamilySection: React.FC<FamilySectionProps> = ({ side }) => {
               <div className="mt-2 flex flex-col items-center">
                 <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-vintage-green p-1 shadow-md mb-3">
                   <img
-                    src="/photos/T_138.jpg"
+                    src={bride.avatar}
                     alt={bride.name}
                     className="w-full h-full object-cover rounded-full"
                   />
@@ -103,7 +103,7 @@ export const FamilySection: React.FC<FamilySectionProps> = ({ side }) => {
               <div className="mt-2 flex flex-col items-center">
                 <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-vintage-ruby p-1 shadow-md mb-3">
                   <img
-                    src="/photos/T_354.jpg"
+                    src={groom.avatar}
                     alt={groom.name}
                     className="w-full h-full object-cover rounded-full"
                   />
@@ -145,7 +145,7 @@ export const FamilySection: React.FC<FamilySectionProps> = ({ side }) => {
               <div className="mt-2 flex flex-col items-center">
                 <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-vintage-gold p-1 shadow-md mb-3">
                   <img
-                    src="/photos/T_354.jpg"
+                    src={groom.avatar}
                     alt={groom.name}
                     className="w-full h-full object-cover rounded-full"
                   />
@@ -184,7 +184,7 @@ export const FamilySection: React.FC<FamilySectionProps> = ({ side }) => {
               <div className="mt-2 flex flex-col items-center">
                 <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-vintage-gold p-1 shadow-md mb-3">
                   <img
-                    src="/photos/T_138.jpg"
+                    src={bride.avatar}
                     alt={bride.name}
                     className="w-full h-full object-cover rounded-full"
                   />

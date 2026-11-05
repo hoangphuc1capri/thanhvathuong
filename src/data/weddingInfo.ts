@@ -11,7 +11,7 @@ export const weddingData = {
         mother: 'Lữ Thị Vân',
         address: 'Xã Lâm Sơn, Tỉnh Khánh Hòa'
       },
-      avatar: '/photos/T_35.jpg',
+      avatar: '/photos/chure.jpg',
       bankAccount: {
         ownerName: 'VO VAN THANH',
         bankName: 'MB Bank',
@@ -29,7 +29,7 @@ export const weddingData = {
         mother: 'Vũ Thị Phượng',
         address: '165 Đà Giang, Xã Tà Hine, Tỉnh Lâm Đồng'
       },
-      avatar: '/photos/T_138.jpg',
+      avatar: '/photos/codau.jpg',
       bankAccount: {
         ownerName: 'PHUNG THI HOAI THUONG',
         bankName: 'Vietcombank',
