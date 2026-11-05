@@ -447,7 +447,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
               onClick={handleFinalEnter}
               className="flex items-center gap-2.5 px-8 sm:px-10 py-3.5 rounded-full bg-gradient-to-r from-[#873442] to-[#682430] hover:from-[#762C39] hover:to-[#571B25] text-white text-xs sm:text-sm font-serif uppercase tracking-widest font-semibold shadow-2xl border border-[#E9DCD2]/50 transition-all transform hover:scale-105 active:scale-95 animate-bounce"
             >
-              <span>Bước Vào Lễ Đường</span>
+              <span>Mở Thiệp</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           )}

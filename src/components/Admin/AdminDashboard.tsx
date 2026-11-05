@@ -119,9 +119,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
           <div className="flex items-center gap-2">
             <button
               onClick={exportCSV}
-              className="py-2.5 px-3.5 rounded-xl bg-white border border-vintage-gold/50 text-vintage-deepGreen hover:bg-vintage-warmBg text-xs font-semibold flex items-center gap-1.5 shadow-sm"
+              className="py-2.5 px-3.5 rounded-xl bg-white border border-[#A7AD91]/50 text-[#332D2A] hover:bg-[#E9DCD2]/30 text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors"
             >
-              <Download className="w-4 h-4 text-vintage-gold" />
+              <Download className="w-4 h-4 text-[#596B4F]" />
               <span>Xuất Excel/CSV</span>
             </button>
 
@@ -130,9 +130,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
                 setEditingGuest(null);
                 setIsModalOpen(true);
               }}
-              className="py-2.5 px-4 rounded-xl bg-vintage-deepGreen hover:bg-vintage-green text-white text-xs font-semibold flex items-center gap-1.5 shadow-md"
+              className="py-2.5 px-4 rounded-xl bg-[#596B4F] hover:bg-[#3F4F37] text-white text-xs font-semibold flex items-center gap-1.5 shadow-md transition-colors"
             >
-              <UserPlus className="w-4 h-4 text-vintage-goldLight" />
+              <UserPlus className="w-4 h-4 text-[#E9DCD2]" />
               <span>Thêm Khách Mới</span>
             </button>
 

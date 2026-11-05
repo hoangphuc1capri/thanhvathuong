@@ -245,7 +245,7 @@ export const GuestModal: React.FC<GuestModalProps> = ({ guest, onSave, onClose }
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl bg-vintage-deepGreen hover:bg-vintage-green text-white text-xs font-semibold shadow-md flex items-center gap-1.5"
+              className="px-6 py-2.5 rounded-xl bg-[#596B4F] hover:bg-[#3F4F37] text-white text-xs font-semibold shadow-md flex items-center gap-1.5 transition-colors"
             >
               <Check className="w-4 h-4" />
               <span>{guest ? 'Cập Nhật' : 'Thêm Mới'}</span>
