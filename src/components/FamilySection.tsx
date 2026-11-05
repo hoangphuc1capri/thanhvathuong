@@ -11,194 +11,87 @@ export const FamilySection: React.FC<FamilySectionProps> = ({ side }) => {
   const isBride = side === 'bride';
 
   return (
-    <section className="py-12 px-4 max-w-4xl mx-auto">
-      <div className="text-center mb-10">
-        <div className="flex items-center justify-center gap-2 mb-2">
-          <span className="h-[1px] w-8 bg-vintage-gold/60" />
-          <p className="text-xs uppercase tracking-[0.25em] text-vintage-gold font-semibold">
-            {isBride ? 'Đại Diện Gia Đình Nhà Gái' : 'Đại Diện Gia Đình Nhà Trai'}
-          </p>
-          <span className="h-[1px] w-8 bg-vintage-gold/60" />
-        </div>
-        <h2 className="font-serif text-3xl sm:text-4xl text-vintage-deepGreen font-bold">
-          {isBride ? 'Gia Đình Nhà Gái' : 'Gia Đình Nhà Trai'}
-        </h2>
-        <p className="text-xs sm:text-sm text-vintage-textMuted mt-2 italic">
-          Trân trọng gửi lời mời và niềm tri ân sâu sắc tới toàn thể quý quan khách
+    <section className="py-14 px-4 max-w-4xl mx-auto">
+      {/* Section Header */}
+      <div className="text-center mb-12">
+        <p className="text-[11px] uppercase tracking-[0.3em] text-[#A88438] font-serif font-semibold mb-2">
+          Hai Bên Gia Đình
         </p>
+        <h2 className="font-serif text-3xl sm:text-4xl text-[#1E3327] font-normal">
+          {isBride ? 'Đại Diện Gia Đình Nhà Gái' : 'Đại Diện Gia Đình Nhà Trai'}
+        </h2>
+        <div className="w-12 h-[1px] bg-[#C49E58]/50 mx-auto mt-3" />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
         
-        {/* Host Family Card (First) */}
-        {isBride ? (
-          <div className="relative p-6 sm:p-8 rounded-2xl bg-white shadow-card-soft border border-vintage-green/50 ring-2 ring-vintage-green/20">
-            <div className="absolute -top-3 left-6 px-3 py-0.5 bg-vintage-green text-white text-[11px] font-semibold uppercase tracking-wider rounded-full shadow">
-              Đại Diện Hôn Lễ
-            </div>
-
-            <div className="flex flex-col items-center text-center">
-              <span className="text-xs uppercase tracking-widest font-semibold text-vintage-gold mb-1">
-                NHÀ GÁI
-              </span>
-              <div className="my-2 space-y-1">
-                <p className="text-xs text-vintage-textMuted uppercase">Thân Phụ & Thân Mẫu</p>
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-vintage-deepGreen">
-                  Ông: {bride.parents.father}
-                </h3>
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-vintage-deepGreen">
-                  Bà: {bride.parents.mother}
-                </h3>
-              </div>
-              <p className="text-xs text-vintage-textMuted italic mb-4">
-                {bride.parents.address}
-              </p>
-
-              <div className="w-12 h-[1px] bg-vintage-gold/40 my-3" />
-
-              {/* Bride Profile */}
-              <div className="mt-2 flex flex-col items-center">
-                <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-vintage-green p-1 shadow-md mb-3 bg-vintage-warmBg">
-                  <img
-                    src={bride.avatar}
-                    alt={bride.name}
-                    className="w-full h-full object-cover object-top rounded-full"
-                  />
-                </div>
-                <span className="text-xs uppercase tracking-wider text-vintage-textMuted font-medium">
-                  {bride.title}
-                </span>
-                <h4 className="font-serif text-2xl font-bold text-vintage-deepGreen mt-0.5">
-                  {bride.name}
-                </h4>
-              </div>
-            </div>
+        {/* Nhà Gái */}
+        <div className={`p-8 rounded-2xl bg-white border text-center transition-all ${
+          isBride 
+            ? 'border-[#C49E58]/60 shadow-md ring-1 ring-[#C49E58]/20' 
+            : 'border-[#E8DFD3] shadow-sm opacity-90'
+        }`}>
+          <div className="w-28 h-28 mx-auto rounded-full p-1 border border-[#C49E58]/60 shadow-sm mb-4">
+            <img
+              src={bride.avatar}
+              alt={bride.name}
+              className="w-full h-full object-cover rounded-full"
+            />
           </div>
-        ) : (
-          <div className="relative p-6 sm:p-8 rounded-2xl bg-white shadow-card-soft border border-vintage-ruby/50 ring-2 ring-vintage-ruby/20">
-            <div className="absolute -top-3 left-6 px-3 py-0.5 bg-vintage-ruby text-white text-[11px] font-semibold uppercase tracking-wider rounded-full shadow">
-              Đại Diện Hôn Lễ
-            </div>
 
-            <div className="flex flex-col items-center text-center">
-              <span className="text-xs uppercase tracking-widest font-semibold text-vintage-gold mb-1">
-                NHÀ TRAI
-              </span>
-              <div className="my-2 space-y-1">
-                <p className="text-xs text-vintage-textMuted uppercase">Thân Phụ & Thân Mẫu</p>
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-vintage-deepGreen">
-                  Ông: {groom.parents.father}
-                </h3>
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-vintage-deepGreen">
-                  Bà: {groom.parents.mother}
-                </h3>
-              </div>
-              <p className="text-xs text-vintage-textMuted italic mb-4">
-                {groom.parents.address}
-              </p>
+          <span className="text-[11px] uppercase tracking-[0.25em] text-[#A88438] font-serif font-semibold">
+            GIA ĐÌNH NHÀ GÁI
+          </span>
 
-              <div className="w-12 h-[1px] bg-vintage-gold/40 my-3" />
-
-              {/* Groom Profile */}
-              <div className="mt-2 flex flex-col items-center">
-                <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-vintage-ruby p-1 shadow-md mb-3 bg-vintage-warmBg">
-                  <img
-                    src={groom.avatar}
-                    alt={groom.name}
-                    className="w-full h-full object-cover object-top rounded-full"
-                  />
-                </div>
-                <span className="text-xs uppercase tracking-wider text-vintage-textMuted font-medium">
-                  {groom.title}
-                </span>
-                <h4 className="font-serif text-2xl font-bold text-vintage-deepGreen mt-0.5">
-                  {groom.name}
-                </h4>
-              </div>
-            </div>
+          <div className="my-3 space-y-1">
+            <p className="text-xs text-[#8C827A] font-serif">Thân Phụ: <strong className="text-[#1E3327] font-medium">{bride.parents.father}</strong></p>
+            <p className="text-xs text-[#8C827A] font-serif">Thân Mẫu: <strong className="text-[#1E3327] font-medium">{bride.parents.mother}</strong></p>
           </div>
-        )}
 
-        {/* Partner Family Card */}
-        {isBride ? (
-          <div className="relative p-6 sm:p-8 rounded-2xl bg-white shadow-card-soft border border-vintage-gold/30">
-            <div className="flex flex-col items-center text-center">
-              <span className="text-xs uppercase tracking-widest font-semibold text-vintage-gold mb-1">
-                NHÀ TRAI
-              </span>
-              <div className="my-2 space-y-1">
-                <p className="text-xs text-vintage-textMuted uppercase">Thân Phụ & Thân Mẫu</p>
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-vintage-deepGreen">
-                  Ông: {groom.parents.father}
-                </h3>
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-vintage-deepGreen">
-                  Bà: {groom.parents.mother}
-                </h3>
-              </div>
-              <p className="text-xs text-vintage-textMuted italic mb-4">
-                {groom.parents.address}
-              </p>
+          <div className="w-10 h-[1px] bg-[#C49E58]/30 mx-auto my-3" />
 
-              <div className="w-12 h-[1px] bg-vintage-gold/40 my-3" />
+          <p className="text-[11px] uppercase tracking-wider text-[#8C827A] font-serif">Cô Dâu</p>
+          <h3 className="font-serif text-2xl text-[#1E3327] font-normal mt-0.5">
+            {bride.name}
+          </h3>
+          <p className="text-[11px] text-[#8C827A] font-serif italic mt-1">
+            {bride.parents.address}
+          </p>
+        </div>
 
-              {/* Groom Profile */}
-              <div className="mt-2 flex flex-col items-center">
-                <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-vintage-gold p-1 shadow-md mb-3 bg-vintage-warmBg">
-                  <img
-                    src={groom.avatar}
-                    alt={groom.name}
-                    className="w-full h-full object-cover object-top rounded-full"
-                  />
-                </div>
-                <span className="text-xs uppercase tracking-wider text-vintage-textMuted font-medium">
-                  {groom.title}
-                </span>
-                <h4 className="font-serif text-2xl font-bold text-vintage-deepGreen mt-0.5">
-                  {groom.name}
-                </h4>
-              </div>
-            </div>
+        {/* Nhà Trai */}
+        <div className={`p-8 rounded-2xl bg-white border text-center transition-all ${
+          !isBride 
+            ? 'border-[#8B263E]/50 shadow-md ring-1 ring-[#8B263E]/20' 
+            : 'border-[#E8DFD3] shadow-sm opacity-90'
+        }`}>
+          <div className="w-28 h-28 mx-auto rounded-full p-1 border border-[#C49E58]/60 shadow-sm mb-4">
+            <img
+              src={groom.avatar}
+              alt={groom.name}
+              className="w-full h-full object-cover rounded-full"
+            />
           </div>
-        ) : (
-          <div className="relative p-6 sm:p-8 rounded-2xl bg-white shadow-card-soft border border-vintage-gold/30">
-            <div className="flex flex-col items-center text-center">
-              <span className="text-xs uppercase tracking-widest font-semibold text-vintage-gold mb-1">
-                NHÀ GÁI
-              </span>
-              <div className="my-2 space-y-1">
-                <p className="text-xs text-vintage-textMuted uppercase">Thân Phụ & Thân Mẫu</p>
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-vintage-deepGreen">
-                  Ông: {bride.parents.father}
-                </h3>
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-vintage-deepGreen">
-                  Bà: {bride.parents.mother}
-                </h3>
-              </div>
-              <p className="text-xs text-vintage-textMuted italic mb-4">
-                {bride.parents.address}
-              </p>
 
-              <div className="w-12 h-[1px] bg-vintage-gold/40 my-3" />
+          <span className="text-[11px] uppercase tracking-[0.25em] text-[#A88438] font-serif font-semibold">
+            GIA ĐÌNH NHÀ TRAI
+          </span>
 
-              {/* Bride Profile */}
-              <div className="mt-2 flex flex-col items-center">
-                <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-vintage-gold p-1 shadow-md mb-3 bg-vintage-warmBg">
-                  <img
-                    src={bride.avatar}
-                    alt={bride.name}
-                    className="w-full h-full object-cover object-top rounded-full"
-                  />
-                </div>
-                <span className="text-xs uppercase tracking-wider text-vintage-textMuted font-medium">
-                  {bride.title}
-                </span>
-                <h4 className="font-serif text-2xl font-bold text-vintage-deepGreen mt-0.5">
-                  {bride.name}
-                </h4>
-              </div>
-            </div>
+          <div className="my-3 space-y-1">
+            <p className="text-xs text-[#8C827A] font-serif">Thân Phụ: <strong className="text-[#1E3327] font-medium">{groom.parents.father}</strong></p>
+            <p className="text-xs text-[#8C827A] font-serif">Thân Mẫu: <strong className="text-[#1E3327] font-medium">{groom.parents.mother}</strong></p>
           </div>
-        )}
+
+          <div className="w-10 h-[1px] bg-[#C49E58]/30 mx-auto my-3" />
+
+          <p className="text-[11px] uppercase tracking-wider text-[#8C827A] font-serif">Chú Rể</p>
+          <h3 className="font-serif text-2xl text-[#1E3327] font-normal mt-0.5">
+            {groom.name}
+          </h3>
+          <p className="text-[11px] text-[#8C827A] font-serif italic mt-1">
+            {groom.parents.address}
+          </p>
+        </div>
 
       </div>
     </section>

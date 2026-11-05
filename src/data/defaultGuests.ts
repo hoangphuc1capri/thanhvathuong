@@ -72,29 +72,4 @@ export const defaultGuests: Guest[] = [
   }
 ];
 
-export const defaultWishes: Wish[] = [
-  {
-    id: 'w-1',
-    guestName: 'Bác Ba Hùng',
-    content: 'Chúc hai cháu Thanh và Thương trăm năm hạnh phúc, răng long đầu bạc, sớm sinh quý tử nhé!',
-    createdAt: Date.now() - 7200000,
-    likes: 12,
-    side: 'bride'
-  },
-  {
-    id: 'w-2',
-    guestName: 'Quốc Bảo (Bạn Chú Rể)',
-    content: 'Mừng ngày vui thằng bạn thân nhất! Chúc hai vợ chồng luôn ngọt ngào như những ngày đầu, cùng nhau xây dựng tổ ấm ngập tràn tiếng cười!',
-    createdAt: Date.now() - 14400000,
-    likes: 9,
-    side: 'groom'
-  },
-  {
-    id: 'w-3',
-    guestName: 'Thanh Thảo & Minh Trí',
-    content: 'Bộ ảnh cưới của anh chị đẹp xuất sắc luôn ạ! Chúc anh Thanh và chị Thương một đời an yên, hạnh phúc vẹn tròn!',
-    createdAt: Date.now() - 28800000,
-    likes: 15,
-    side: 'bride'
-  }
-];
+export const defaultWishes: Wish[] = [];

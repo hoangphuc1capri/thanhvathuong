@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Clock, Heart, Sparkles } from 'lucide-react';
 import { WeddingSide } from '../types';
 
 interface HeroSectionProps {
@@ -10,7 +9,7 @@ interface HeroSectionProps {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   guestName,
-  salutation = 'Thân mời',
+  salutation = 'Kính mời',
   side
 }) => {
   const isBride = side === 'bride';
@@ -42,125 +41,119 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   }, [targetDateStr]);
 
   return (
-    <section className="relative overflow-hidden pt-8 pb-14 px-4 text-center">
-      {/* Decorative floral background aura */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-2xl h-96 bg-gradient-to-b from-vintage-goldLight/20 via-vintage-lightGreen/30 to-transparent blur-2xl -z-10 pointer-events-none" />
-
-      {/* Guest Greeting Banner */}
-      {guestName && (
-        <div className="max-w-md mx-auto mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 shadow-sm border border-vintage-gold/40 backdrop-blur-md animate-fade-in">
-          <Sparkles className="w-4 h-4 text-vintage-gold flex-shrink-0" />
-          <span className="text-xs sm:text-sm text-vintage-textMuted font-medium">
-            {salutation}: <strong className="text-vintage-ruby font-semibold">{guestName}</strong>
-          </span>
+    <section className="relative pt-6 pb-16 px-4 text-center max-w-4xl mx-auto">
+      
+      {/* Top Monogram Seal */}
+      <div className="flex flex-col items-center justify-center mb-6">
+        <div className="w-12 h-12 rounded-full border border-[#C49E58]/60 flex items-center justify-center bg-white/60 shadow-sm mb-3">
+          <span className="text-[#8B263E] font-serif text-xl select-none">囍</span>
         </div>
-      )}
-
-      {/* Side Badge */}
-      <div className="max-w-md mx-auto mb-6">
-        <span className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest shadow-sm ${
-          isBride ? 'bg-vintage-green text-white' : 'bg-vintage-ruby text-white'
-        }`}>
-          {isBride ? '👰 Tiệc Mừng Nhà Gái ✦ Lễ Vu Quy' : '🤵 Tiệc Mừng Nhà Trai ✦ Lễ Thành Hôn'}
-        </span>
+        <div className="flex items-center gap-3">
+          <span className="h-[1px] w-12 bg-[#C49E58]/40" />
+          <p className="text-[11px] uppercase tracking-[0.35em] text-[#A88438] font-serif font-semibold">
+            {isBride ? 'Thiệp Mời Vu Quy' : 'Thiệp Mời Thành Hôn'}
+          </p>
+          <span className="h-[1px] w-12 bg-[#C49E58]/40" />
+        </div>
       </div>
 
-      {/* Vintage Monogram / Header */}
-      <div className="flex items-center justify-center gap-3 mb-3">
-        <div className="h-[1px] w-12 bg-vintage-gold/60" />
-        <span className="text-xs uppercase tracking-[0.3em] text-vintage-gold font-bold">
-          Save The Date
-        </span>
-        <div className="h-[1px] w-12 bg-vintage-gold/60" />
-      </div>
-
-      {/* Couple Names */}
-      <div className="my-2">
-        <h1 className="font-serif text-4xl sm:text-6xl text-vintage-deepGreen font-bold tracking-tight">
+      {/* Couple Names - Editorial Typography */}
+      <div className="space-y-1 my-3">
+        <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#1E3327] font-normal tracking-wide uppercase">
           Võ Văn Thanh
         </h1>
         <div className="flex items-center justify-center gap-4 my-2">
-          <span className="h-[1px] w-16 bg-vintage-gold/40" />
-          <span className="font-cursive text-3xl sm:text-4xl text-vintage-ruby select-none">&</span>
-          <span className="h-[1px] w-16 bg-vintage-gold/40" />
+          <span className="h-[1px] w-16 bg-[#C49E58]/40" />
+          <span className="font-cursive text-3xl sm:text-4xl text-[#8B263E] font-normal">&</span>
+          <span className="h-[1px] w-16 bg-[#C49E58]/40" />
         </div>
-        <h1 className="font-serif text-4xl sm:text-6xl text-vintage-deepGreen font-bold tracking-tight">
+        <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#1E3327] font-normal tracking-wide uppercase">
           Phùng Thị Hoài Thương
         </h1>
       </div>
 
-      <p className="font-serif italic text-vintage-textMuted text-sm sm:text-base max-w-lg mx-auto my-4 px-4 leading-relaxed">
-        "Tình yêu không phải là tìm một ai đó hoàn hảo, mà là học cách nhìn thấy những điều tuyệt vời nơi một con người chưa hoàn hảo."
-      </p>
+      {/* Date & Event Subtitle */}
+      <div className="mt-4 mb-8">
+        <p className="text-xs sm:text-sm font-serif tracking-[0.25em] text-[#6B635B] uppercase">
+          {isBride ? 'Thứ Bảy, 12 Tháng 12 Năm 2026' : 'Chủ Nhật, 13 Tháng 12 Năm 2026'}
+        </p>
+        <p className="text-[11px] font-serif italic text-[#8C827A] mt-1">
+          {isBride ? '✦ Tư Gia Nhà Gái — Tà Hine, Lâm Đồng ✦' : '✦ Nhà Hàng Hoa Viên Ngọc Bích — Khánh Hòa ✦'}
+        </p>
+      </div>
 
-      {/* Hero Photo with Vintage Arch Frame */}
-      <div className="relative max-w-sm sm:max-w-md mx-auto my-6 px-4">
-        <div className="relative rounded-t-[140px] rounded-b-2xl overflow-hidden shadow-2xl border-4 border-white/90 vintage-border bg-white p-2">
-          <div className="rounded-t-[132px] rounded-b-xl overflow-hidden aspect-[3/4] relative group">
+      {/* Main Arch Hero Photo Frame */}
+      <div className="relative max-w-sm sm:max-w-md mx-auto my-8">
+        {/* Outer vintage frame */}
+        <div className="p-2.5 sm:p-3 bg-white rounded-t-[160px] rounded-b-2xl shadow-xl border border-[#C49E58]/40">
+          <div className="relative rounded-t-[148px] rounded-b-xl overflow-hidden aspect-[3/4.2] bg-[#FAF8F5]">
             <img
               src="/photos/hero_cover.jpg"
               alt="Võ Văn Thanh & Phùng Thị Hoài Thương"
-              className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+              className="w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80" />
-            <div className="absolute bottom-4 left-0 right-0 text-white text-center px-4">
-              <span className="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs uppercase tracking-widest font-medium border border-white/30">
+            {/* Subtle vintage vignette */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+            <div className="absolute bottom-4 left-0 right-0 text-center">
+              <span className="font-cursive text-2xl sm:text-3xl text-white/95 drop-shadow">
                 Thanh & Thương
               </span>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Decorative Badge Overlay */}
-        <div className="absolute -bottom-4 right-8 bg-vintage-ruby text-white p-3 rounded-full shadow-lg border-2 border-vintage-goldLight flex items-center justify-center animate-bounce" style={{ animationDuration: '3s' }}>
-          <Heart className="w-5 h-5 fill-white" />
+      {/* Personalized Invitation Note (If guest is specified) */}
+      {guestName && (
+        <div className="max-w-md mx-auto my-8 p-6 bg-white/90 rounded-2xl border border-[#C49E58]/40 shadow-sm text-center">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#8C827A] font-serif">
+            {salutation}
+          </p>
+          <h2 className="font-serif text-2xl sm:text-3xl text-[#8B263E] font-bold my-1.5">
+            {guestName}
+          </h2>
+          <p className="text-xs text-[#524B45] font-serif italic leading-relaxed">
+            Đến tham dự buổi tiệc thân mật chung vui cùng gia đình chúng em trong ngày trọng đại nhất cuộc đời!
+          </p>
+        </div>
+      )}
+
+      {/* Minimalist Countdown */}
+      <div className="max-w-md mx-auto mt-10 pt-6 border-t border-[#C49E58]/20">
+        <p className="text-[11px] uppercase tracking-[0.25em] text-[#A88438] font-serif font-semibold mb-4">
+          Thời Gian Còn Lại
+        </p>
+        <div className="flex items-center justify-center gap-6 sm:gap-8 font-serif">
+          <div className="flex flex-col items-center">
+            <span className="text-2xl sm:text-3xl font-normal text-[#1E3327]">
+              {String(timeLeft.days).padStart(2, '0')}
+            </span>
+            <span className="text-[10px] uppercase tracking-widest text-[#8C827A] mt-0.5">Ngày</span>
+          </div>
+          <span className="text-[#C49E58]/40 text-lg">/</span>
+          <div className="flex flex-col items-center">
+            <span className="text-2xl sm:text-3xl font-normal text-[#1E3327]">
+              {String(timeLeft.hours).padStart(2, '0')}
+            </span>
+            <span className="text-[10px] uppercase tracking-widest text-[#8C827A] mt-0.5">Giờ</span>
+          </div>
+          <span className="text-[#C49E58]/40 text-lg">/</span>
+          <div className="flex flex-col items-center">
+            <span className="text-2xl sm:text-3xl font-normal text-[#1E3327]">
+              {String(timeLeft.minutes).padStart(2, '0')}
+            </span>
+            <span className="text-[10px] uppercase tracking-widest text-[#8C827A] mt-0.5">Phút</span>
+          </div>
+          <span className="text-[#C49E58]/40 text-lg">/</span>
+          <div className="flex flex-col items-center">
+            <span className="text-2xl sm:text-3xl font-normal text-[#8B263E]">
+              {String(timeLeft.seconds).padStart(2, '0')}
+            </span>
+            <span className="text-[10px] uppercase tracking-widest text-[#8C827A] mt-0.5">Giây</span>
+          </div>
         </div>
       </div>
 
-      {/* Countdown Timer */}
-      <div className="max-w-lg mx-auto mt-10 px-4">
-        <div className="flex items-center justify-center gap-2 mb-3">
-          <Clock className="w-4 h-4 text-vintage-gold" />
-          <h3 className="text-xs uppercase tracking-widest font-semibold text-vintage-deepGreen">
-            {isBride ? 'Đếm ngược đến ngày Vu Quy (12/12/2026)' : 'Đếm ngược đến ngày Thành Hôn (13/12/2026)'}
-          </h3>
-        </div>
-
-        <div className="grid grid-cols-4 gap-2 sm:gap-3 bg-white/90 p-4 sm:p-5 rounded-2xl shadow-card-soft border border-vintage-gold/30 backdrop-blur-md">
-          <div className="flex flex-col items-center justify-center p-2 rounded-xl bg-vintage-warmBg">
-            <span className="text-2xl sm:text-3xl font-serif font-bold text-vintage-deepGreen">
-              {timeLeft.days}
-            </span>
-            <span className="text-[10px] sm:text-xs text-vintage-textMuted uppercase tracking-wider mt-1">
-              Ngày
-            </span>
-          </div>
-          <div className="flex flex-col items-center justify-center p-2 rounded-xl bg-vintage-warmBg">
-            <span className="text-2xl sm:text-3xl font-serif font-bold text-vintage-deepGreen">
-              {timeLeft.hours}
-            </span>
-            <span className="text-[10px] sm:text-xs text-vintage-textMuted uppercase tracking-wider mt-1">
-              Giờ
-            </span>
-          </div>
-          <div className="flex flex-col items-center justify-center p-2 rounded-xl bg-vintage-warmBg">
-            <span className="text-2xl sm:text-3xl font-serif font-bold text-vintage-deepGreen">
-              {timeLeft.minutes}
-            </span>
-            <span className="text-[10px] sm:text-xs text-vintage-textMuted uppercase tracking-wider mt-1">
-              Phút
-            </span>
-          </div>
-          <div className="flex flex-col items-center justify-center p-2 rounded-xl bg-vintage-warmBg">
-            <span className="text-2xl sm:text-3xl font-serif font-bold text-vintage-ruby">
-              {timeLeft.seconds}
-            </span>
-            <span className="text-[10px] sm:text-xs text-vintage-textMuted uppercase tracking-wider mt-1">
-              Giây
-            </span>
-          </div>
-        </div>
-      </div>
     </section>
   );
 };

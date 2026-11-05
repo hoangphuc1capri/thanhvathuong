@@ -1,57 +1,48 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Music, VolumeX, Sparkles } from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
 
-interface AudioPlayerProps {
-  autoPlayTrigger?: boolean;
-}
-
-export const AudioPlayer: React.FC<AudioPlayerProps> = ({ autoPlayTrigger }) => {
+export const AudioPlayer: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Audio source file
-  const audioSrc = "/wedding-music2.m4a";
+  // Background wedding song
+  const audioSrc = "/wedding-music.m4a";
 
-  const tryPlay = () => {
+  const startPlayback = () => {
     if (!audioRef.current) return;
     audioRef.current
       .play()
       .then(() => {
         setIsPlaying(true);
       })
-      .catch(() => {
-        // Autoplay may be restricted until first user interaction
+      .catch((err) => {
+        console.log("Autoplay waiting for initial interaction:", err);
       });
   };
 
   useEffect(() => {
-    // 1. Attempt autoplay immediately when component mounts
-    tryPlay();
+    // 1. Try playing immediately on mount
+    startPlayback();
 
-    // 2. Add global one-time interaction listeners so ANY touch/click/scroll triggers music
-    const handleInteraction = () => {
+    // 2. Fallback listeners for browsers with strict policy
+    const triggerAudio = () => {
       if (audioRef.current && audioRef.current.paused) {
-        tryPlay();
+        startPlayback();
       }
     };
 
-    window.addEventListener('click', handleInteraction, { once: true });
-    window.addEventListener('touchstart', handleInteraction, { once: true });
-    window.addEventListener('scroll', handleInteraction, { once: true });
+    window.addEventListener('click', triggerAudio, { once: true });
+    window.addEventListener('touchstart', triggerAudio, { once: true });
+    window.addEventListener('scroll', triggerAudio, { once: true });
+    window.addEventListener('mousemove', triggerAudio, { once: true });
 
     return () => {
-      window.removeEventListener('click', handleInteraction);
-      window.removeEventListener('touchstart', handleInteraction);
-      window.removeEventListener('scroll', handleInteraction);
+      window.removeEventListener('click', triggerAudio);
+      window.removeEventListener('touchstart', triggerAudio);
+      window.removeEventListener('scroll', triggerAudio);
+      window.removeEventListener('mousemove', triggerAudio);
     };
   }, []);
-
-  // 3. Trigger playback when envelope is opened
-  useEffect(() => {
-    if (autoPlayTrigger) {
-      tryPlay();
-    }
-  }, [autoPlayTrigger]);
 
   const togglePlay = () => {
     if (!audioRef.current) return;
@@ -59,9 +50,7 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ autoPlayTrigger }) => 
       audioRef.current.pause();
       setIsPlaying(false);
     } else {
-      audioRef.current.play().then(() => {
-        setIsPlaying(true);
-      }).catch((e) => console.log('Audio play error:', e));
+      audioRef.current.play().then(() => setIsPlaying(true)).catch(console.error);
     }
   };
 
@@ -70,35 +59,38 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ autoPlayTrigger }) => 
       <audio
         ref={audioRef}
         src={audioSrc}
+        autoPlay
         loop
+        playsInline
         preload="auto"
       />
-      
-      <div className="fixed bottom-6 right-6 z-40 flex items-center gap-2">
-        {isPlaying && (
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 bg-white/95 backdrop-blur-md rounded-full shadow-md text-xs text-vintage-deepGreen font-medium animate-pulse border border-vintage-gold/40">
-            <Sparkles className="w-3.5 h-3.5 text-vintage-gold" />
-            Nhạc cưới đang phát
-          </span>
-        )}
-        
+
+      {/* Floating subtle music wave button */}
+      <div className="fixed bottom-5 right-5 z-40">
         <button
           onClick={togglePlay}
           title={isPlaying ? "Tạm dừng nhạc" : "Bật nhạc cưới"}
-          className={`relative p-3.5 rounded-full shadow-xl backdrop-blur-md transition-all duration-300 transform hover:scale-110 active:scale-95 ${
-            isPlaying 
-              ? 'bg-vintage-green text-vintage-gold border-2 border-vintage-gold shadow-vintage-green/30' 
-              : 'bg-white/95 text-vintage-textMuted border border-vintage-gold/40 hover:text-vintage-green'
+          className={`group flex items-center gap-2.5 px-3.5 py-2 rounded-full backdrop-blur-md shadow-lg transition-all duration-300 border ${
+            isPlaying
+              ? 'bg-[#2A4436]/90 text-[#E8D5B5] border-[#C49E58]/50 shadow-[#2A4436]/20'
+              : 'bg-white/90 text-[#6B635B] border-[#C49E58]/30 hover:text-[#2A4436]'
           }`}
         >
+          {/* Animated sound bars */}
           {isPlaying ? (
-            <div className="relative">
-              <Music className="w-5 h-5 animate-spin" style={{ animationDuration: '4s' }} />
-              <span className="absolute -top-1 -right-1 w-2 h-2 bg-vintage-gold rounded-full animate-ping" />
+            <div className="flex items-end gap-0.5 h-3.5">
+              <span className="w-0.5 bg-[#C49E58] rounded-full animate-[bounce_1s_infinite_100ms] h-full" />
+              <span className="w-0.5 bg-[#C49E58] rounded-full animate-[bounce_1s_infinite_300ms] h-2/3" />
+              <span className="w-0.5 bg-[#C49E58] rounded-full animate-[bounce_1s_infinite_200ms] h-4/5" />
+              <span className="w-0.5 bg-[#C49E58] rounded-full animate-[bounce_1s_infinite_400ms] h-1/2" />
             </div>
           ) : (
-            <VolumeX className="w-5 h-5" />
+            <VolumeX className="w-4 h-4 text-[#8C827A]" />
           )}
+
+          <span className="text-[11px] font-serif tracking-wider uppercase font-medium">
+            {isPlaying ? 'Nhạc Cưới' : 'Bật Nhạc'}
+          </span>
         </button>
       </div>
     </>

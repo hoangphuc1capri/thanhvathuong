@@ -92,6 +92,7 @@ function neonApiPlugin() {
             const rows = await sql`
               SELECT id, guest_name as "guestName", content, likes, side, created_at as "createdAt"
               FROM wishes
+              WHERE id NOT IN ('w-1', 'w-2', 'w-3')
               ORDER BY created_at DESC;
             `;
             return sendJson(rows);

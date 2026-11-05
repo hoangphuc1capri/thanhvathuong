@@ -34,12 +34,12 @@ export function getStoredWishes(): Wish[] {
   try {
     const raw = localStorage.getItem(WISHES_KEY);
     if (!raw) {
-      localStorage.setItem(WISHES_KEY, JSON.stringify(defaultWishes));
-      return defaultWishes;
+      return [];
     }
-    return JSON.parse(raw);
+    const list: Wish[] = JSON.parse(raw);
+    return list.filter(w => !['w-1', 'w-2', 'w-3'].includes(w.id));
   } catch {
-    return defaultWishes;
+    return [];
   }
 }
 

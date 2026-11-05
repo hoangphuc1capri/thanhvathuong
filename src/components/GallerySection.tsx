@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { weddingData } from '../data/weddingInfo';
-import { Camera, X, ChevronLeft, ChevronRight, Eye } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Eye } from 'lucide-react';
 
 export const GallerySection: React.FC = () => {
   const { gallery } = weddingData;
@@ -31,33 +31,26 @@ export const GallerySection: React.FC = () => {
   };
 
   return (
-    <section className="py-14 px-4 max-w-6xl mx-auto">
-      <div className="text-center mb-10">
-        <div className="flex items-center justify-center gap-2 mb-2">
-          <Camera className="w-4 h-4 text-vintage-gold" />
-          <p className="text-xs uppercase tracking-[0.25em] text-vintage-gold font-semibold">
-            Album Kỷ Niệm
-          </p>
-        </div>
-        <h2 className="font-serif text-3xl sm:text-4xl text-vintage-deepGreen font-bold">
-          Khoảnh Khắc Tình Yêu
-        </h2>
-        <p className="text-xs sm:text-sm text-vintage-textMuted mt-2 italic max-w-md mx-auto">
-          Từng khoảnh khắc đong đầy nụ cười, ánh mắt và lời hẹn thề trọn đời bên nhau
+    <section className="py-16 px-4 max-w-5xl mx-auto">
+      <div className="text-center mb-12">
+        <p className="text-[11px] uppercase tracking-[0.3em] text-[#A88438] font-serif font-semibold mb-2">
+          Khoảnh Khắc Kỷ Niệm
         </p>
+        <h2 className="font-serif text-3xl sm:text-4xl text-[#1E3327] font-normal">
+          Album Ảnh Cưới
+        </h2>
+        <div className="w-12 h-[1px] bg-[#C49E58]/50 mx-auto mt-3" />
       </div>
 
-      {/* Gallery Masonry-style Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+      {/* Editorial Grid */}
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
         {gallery.map((item, idx) => (
           <div
             key={idx}
             onClick={() => openLightbox(idx)}
-            className={`group relative overflow-hidden rounded-2xl shadow-sm border border-vintage-gold/30 bg-white cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
-              idx % 5 === 0 ? 'md:col-span-2 md:row-span-2' : ''
-            }`}
+            className="group relative overflow-hidden rounded-xl bg-white p-1.5 shadow-sm border border-[#C49E58]/30 cursor-pointer transition-all duration-500 hover:shadow-xl hover:-translate-y-1"
           >
-            <div className="aspect-[3/4] w-full h-full overflow-hidden bg-vintage-warmBg">
+            <div className="aspect-[3/4] w-full h-full overflow-hidden rounded-lg bg-[#FAF8F5]">
               <img
                 src={item.src}
                 alt={item.title}
@@ -66,17 +59,17 @@ export const GallerySection: React.FC = () => {
               />
             </div>
 
-            {/* Hover Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-vintage-deepGreen/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
-              <span className="text-[10px] uppercase tracking-wider text-vintage-goldLight font-medium">
+            {/* Hover overlay */}
+            <div className="absolute inset-0 bg-[#1E3327]/60 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-white">
+              <span className="text-[10px] uppercase tracking-widest text-[#E8D5B5] font-serif">
                 {item.tag}
               </span>
-              <p className="font-serif text-sm font-semibold mt-0.5 line-clamp-1">
+              <p className="font-serif text-sm mt-0.5">
                 {item.title}
               </p>
-              <div className="mt-2 inline-flex items-center gap-1 text-[11px] text-white/90">
+              <div className="mt-2 inline-flex items-center gap-1 text-[11px] text-[#FAF8F5]/90">
                 <Eye className="w-3.5 h-3.5" />
-                <span>Xem ảnh to</span>
+                <span>Xem ảnh lớn</span>
               </div>
             </div>
           </div>
@@ -89,7 +82,6 @@ export const GallerySection: React.FC = () => {
           onClick={closeLightbox}
           className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 select-none animate-in fade-in duration-200"
         >
-          {/* Close Button */}
           <button
             onClick={closeLightbox}
             className="absolute top-5 right-5 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors z-10"
@@ -97,7 +89,6 @@ export const GallerySection: React.FC = () => {
             <X className="w-6 h-6" />
           </button>
 
-          {/* Prev Button */}
           <button
             onClick={prevImage}
             className="absolute left-4 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors z-10"
@@ -105,7 +96,6 @@ export const GallerySection: React.FC = () => {
             <ChevronLeft className="w-6 h-6" />
           </button>
 
-          {/* Current Image */}
           <div
             onClick={(e) => e.stopPropagation()}
             className="relative max-w-4xl max-h-[85vh] flex flex-col items-center"
@@ -113,19 +103,18 @@ export const GallerySection: React.FC = () => {
             <img
               src={gallery[selectedIndex].src}
               alt={gallery[selectedIndex].title}
-              className="max-w-full max-h-[75vh] object-contain rounded-xl shadow-2xl border border-white/10"
+              className="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl"
             />
             <div className="mt-4 text-center text-white">
-              <span className="text-xs uppercase tracking-widest text-vintage-goldLight">
+              <span className="text-xs uppercase tracking-widest text-[#E8D5B5] font-serif">
                 {gallery[selectedIndex].tag} ({selectedIndex + 1}/{gallery.length})
               </span>
-              <h4 className="font-serif text-lg font-semibold mt-1">
+              <h4 className="font-serif text-lg font-normal mt-1">
                 {gallery[selectedIndex].title}
               </h4>
             </div>
           </div>
 
-          {/* Next Button */}
           <button
             onClick={nextImage}
             className="absolute right-4 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors z-10"
@@ -137,4 +126,3 @@ export const GallerySection: React.FC = () => {
     </section>
   );
 };
-
