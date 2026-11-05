@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { WeddingSide, Guest } from './types';
 import { weddingData } from './data/weddingInfo';
+import { fetchGuests } from './utils/api';
 import { getStoredGuests } from './utils/storage';
 import { EnvelopeModal } from './components/EnvelopeModal';
 import { AudioPlayer } from './components/AudioPlayer';
@@ -49,11 +50,13 @@ export const App: React.FC = () => {
     // 3. Guest detection from ?to=slug
     const toSlug = params.get('to');
     if (toSlug) {
-      const storedGuests = getStoredGuests();
-      const found = storedGuests.find((g) => g.slug === toSlug);
-      if (found) {
-        setCurrentGuest(found);
-        side = found.side;
+      // First try local cache synchronously
+      const localGuests = getStoredGuests();
+      const localFound = localGuests.find((g) => g.slug === toSlug);
+      if (localFound) {
+        setCurrentGuest(localFound);
+        side = localFound.side;
+        setCurrentSide(side);
       } else {
         const displayName = decodeURIComponent(toSlug).replace(/-/g, ' ');
         setCurrentGuest({
@@ -66,6 +69,15 @@ export const App: React.FC = () => {
           createdAt: Date.now()
         });
       }
+
+      // Then fetch latest from Neon DB to ensure sync
+      fetchGuests().then((dbGuests) => {
+        const dbFound = dbGuests.find((g) => g.slug === toSlug);
+        if (dbFound) {
+          setCurrentGuest(dbFound);
+          setCurrentSide(dbFound.side);
+        }
+      });
     }
 
     setCurrentSide(side);

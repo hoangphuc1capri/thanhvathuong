@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Guest, WeddingSide } from '../../types';
-import { getStoredGuests, saveStoredGuests, generateZaloMessage, generateInviteUrl } from '../../utils/storage';
+import { generateZaloMessage, generateInviteUrl } from '../../utils/storage';
+import { fetchGuests, saveGuest, deleteGuest } from '../../utils/api';
 import { GuestModal } from './GuestModal';
 import { QRCodeModal } from './QRCodeModal';
 import { 
@@ -25,10 +26,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
-    setGuests(getStoredGuests());
+    fetchGuests().then((data) => setGuests(data));
   }, []);
 
-  const handleSaveGuest = (guest: Guest) => {
+  const handleSaveGuest = async (guest: Guest) => {
     let updated: Guest[];
     if (editingGuest) {
       updated = guests.map((g) => (g.id === guest.id ? guest : g));
@@ -36,16 +37,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToInvitati
       updated = [guest, ...guests];
     }
     setGuests(updated);
-    saveStoredGuests(updated);
     setIsModalOpen(false);
     setEditingGuest(null);
+    await saveGuest(guest);
   };
 
-  const handleDeleteGuest = (id: string, name: string) => {
+  const handleDeleteGuest = async (id: string, name: string) => {
     if (window.confirm(`Bạn có chắc muốn xóa khách mời "${name}" không?`)) {
       const updated = guests.filter((g) => g.id !== id);
       setGuests(updated);
-      saveStoredGuests(updated);
+      await deleteGuest(id);
     }
   };
 

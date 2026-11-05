@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Wish } from '../types';
-import { getStoredWishes, saveStoredWishes } from '../utils/storage';
+import { fetchWishes, sendWish, likeWish } from '../utils/api';
 import { MessageSquareHeart, Heart, Send, Sparkles } from 'lucide-react';
 import { fireWeddingConfetti } from '../utils/confetti';
 
@@ -15,10 +15,10 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ initialGuestName =
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    setWishes(getStoredWishes());
+    fetchWishes().then(setWishes);
   }, []);
 
-  const handleSendWish = (e: React.FormEvent) => {
+  const handleSendWish = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!authorName.trim() || !content.trim()) return;
 
@@ -33,14 +33,14 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ initialGuestName =
 
     const updated = [newWish, ...wishes];
     setWishes(updated);
-    saveStoredWishes(updated);
     setContent('');
     setIsSubmitting(false);
 
     fireWeddingConfetti();
+    await sendWish(newWish);
   };
 
-  const handleLike = (id: string) => {
+  const handleLike = async (id: string) => {
     const updated = wishes.map((w) => {
       if (w.id === id) {
         return { ...w, likes: w.likes + 1 };
@@ -48,8 +48,8 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ initialGuestName =
       return w;
     });
     setWishes(updated);
-    saveStoredWishes(updated);
     fireWeddingConfetti();
+    await likeWish(id);
   };
 
   const quickMessages = [
