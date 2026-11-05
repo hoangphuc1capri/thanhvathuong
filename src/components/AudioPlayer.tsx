@@ -9,8 +9,8 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ autoPlayTrigger }) => 
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Royalty-free romantic acoustic wedding music
-  const audioSrc = "https://assets.mixkit.co/music/preview/mixkit-romantic-wedding-682.mp3";
+  // Custom wedding background song
+  const audioSrc = "/wedding-music.m4a";
 
   useEffect(() => {
     if (autoPlayTrigger && audioRef.current && !isPlaying) {
