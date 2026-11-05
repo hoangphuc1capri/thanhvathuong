@@ -133,7 +133,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80" />
             <div className="absolute bottom-4 left-0 right-0 text-white text-center px-4">
               <span className="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs uppercase tracking-widest font-medium border border-white/30">
-                Thành & Thương
+                Thanh & Thương
               </span>
             </div>
           </div>

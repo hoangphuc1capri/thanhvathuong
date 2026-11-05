@@ -89,7 +89,7 @@ export const defaultWishes: Wish[] = [
   {
     id: 'w-1',
     guestName: 'Bác Ba Hùng',
-    content: 'Chúc hai cháu Thành và Thương trăm năm hạnh phúc, răng long đầu bạc, sớm sinh quý tử nhé!',
+    content: 'Chúc hai cháu Thanh và Thương trăm năm hạnh phúc, răng long đầu bạc, sớm sinh quý tử nhé!',
     createdAt: Date.now() - 7200000,
     likes: 12,
     side: 'bride'
