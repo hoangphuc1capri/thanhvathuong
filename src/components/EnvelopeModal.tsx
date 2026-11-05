@@ -57,12 +57,12 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#231E1B]/85 backdrop-blur-md overflow-hidden animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#211B18]/85 backdrop-blur-md overflow-hidden animate-in fade-in duration-300">
       
       {/* Ambient background glows */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-20 left-1/4 w-96 h-96 bg-[#596B4F]/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute -bottom-20 right-1/4 w-96 h-96 bg-[#873442]/20 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute -top-24 left-1/4 w-96 h-96 bg-[#596B4F]/20 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute -bottom-24 right-1/4 w-96 h-96 bg-[#873442]/20 rounded-full blur-3xl animate-pulse" />
       </div>
 
       <div className="relative flex flex-col items-center max-w-lg w-full">
@@ -75,28 +75,28 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
             <span>🌿</span>
           </div>
           <p className="text-[#E9DCD2]/80 text-xs sm:text-sm font-serif mt-2 italic">
-            Chạm vào con dấu sáp để mở phong bì thiệp
+            Chạm vào con dấu sáp niêm phong để mở thiệp
           </p>
         </div>
 
-        {/* 3D Envelope Scene */}
-        <div className="relative perspective-1000 w-full max-w-[340px] sm:max-w-[440px] h-[230px] sm:h-[280px]">
+        {/* 3D Envelope Scene (Strictly symmetrical & centered) */}
+        <div className="relative perspective-1000 w-full max-w-[340px] sm:max-w-[430px] h-[230px] sm:h-[280px]">
           
           {/* Main Envelope Box */}
           <div className={`relative w-full h-full preserve-3d transition-transform duration-700 ${!isOpen ? 'envelope-float' : ''}`}>
             
-            {/* 1. Envelope Back Wall (Interior) */}
-            <div className="absolute inset-0 bg-[#E5DCD2] rounded-b-2xl border border-[#A7AD91]/50 shadow-2xl overflow-hidden z-0">
-              {/* Subtle vintage botanical wallpaper pattern inside */}
+            {/* 1. Envelope Back Wall (Interior of the pocket) */}
+            <div className="absolute inset-0 bg-[#E6DCD1] rounded-b-2xl border border-[#A7AD91]/50 shadow-2xl overflow-hidden z-0">
+              {/* Vintage botanical wallpaper pattern inside */}
               <div 
-                className="absolute inset-0 opacity-15"
+                className="absolute inset-0 opacity-20"
                 style={{
                   backgroundImage: `radial-gradient(#596B4F 1px, transparent 1px), radial-gradient(#873442 1px, transparent 1px)`,
                   backgroundSize: '16px 16px',
                   backgroundPosition: '0 0, 8px 8px'
                 }}
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#2A2420]/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#2A2420]/25 via-transparent to-transparent" />
             </div>
 
             {/* 2. The Invitation Letter Card (Inside pocket, slides up when open) */}
@@ -178,99 +178,210 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
               </div>
             </div>
 
-            {/* 3. Envelope Pocket: Left, Right & Bottom Flaps (SVG Geometry) */}
+            {/* 3. Envelope Pocket Flaps (Left, Right, Bottom) - 100% Opaque to prevent gaps */}
             <div className="absolute inset-0 pointer-events-none z-20">
               <svg 
-                viewBox="0 0 440 280" 
+                viewBox="0 0 100 100" 
+                preserveAspectRatio="none" 
                 className="w-full h-full drop-shadow-md"
-                preserveAspectRatio="none"
               >
                 <defs>
-                  {/* Gradients for natural paper fold shading */}
-                  <linearGradient id="leftFlapGrad" x1="0%" y1="0%" x2="100%" y2="50%">
+                  <linearGradient id="pocketLeftGrad" x1="0%" y1="0%" x2="100%" y2="50%">
                     <stop offset="0%" stopColor="#EDE5DC" />
                     <stop offset="100%" stopColor="#E2D8CC" />
                   </linearGradient>
-                  <linearGradient id="rightFlapGrad" x1="100%" y1="0%" x2="0%" y2="50%">
-                    <stop offset="0%" stopColor="#E9E1D7" />
-                    <stop offset="100%" stopColor="#DFD4C7" />
+                  <linearGradient id="pocketRightGrad" x1="100%" y1="0%" x2="0%" y2="50%">
+                    <stop offset="0%" stopColor="#E8E0D6" />
+                    <stop offset="100%" stopColor="#DED3C6" />
                   </linearGradient>
-                  <linearGradient id="bottomFlapGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+                  <linearGradient id="pocketBottomGrad" x1="50%" y1="100%" x2="50%" y2="0%">
                     <stop offset="0%" stopColor="#F5EDE4" />
-                    <stop offset="100%" stopColor="#E8DECFA0" />
+                    <stop offset="100%" stopColor="#E5DBCE" />
                   </linearGradient>
                 </defs>
 
-                {/* Left Side Fold */}
-                <path d="M 0,0 L 220,150 L 0,280 Z" fill="url(#leftFlapGrad)" stroke="#C8BFB3" strokeWidth="0.5" />
+                {/* Left Fold */}
+                <polygon points="0,0 50,55 0,100" fill="url(#pocketLeftGrad)" stroke="#C8BFB3" strokeWidth="0.3" />
 
-                {/* Right Side Fold */}
-                <path d="M 440,0 L 220,150 L 440,280 Z" fill="url(#rightFlapGrad)" stroke="#C8BFB3" strokeWidth="0.5" />
+                {/* Right Fold */}
+                <polygon points="100,0 50,55 100,100" fill="url(#pocketRightGrad)" stroke="#C8BFB3" strokeWidth="0.3" />
 
-                {/* Bottom Up Fold */}
-                <path 
-                  d="M 0,280 L 220,125 L 440,280 Z" 
-                  fill="url(#bottomFlapGrad)" 
-                  stroke="#C2B8AC" 
-                  strokeWidth="0.75"
-                />
+                {/* Bottom Up Fold (Rises to Y=42 to ensure ample overlap with Top Flap at Y=58) */}
+                <polygon points="0,100 50,42 100,100" fill="url(#pocketBottomGrad)" stroke="#C2B8AC" strokeWidth="0.4" />
 
-                {/* Gold/Olive hairline contour at bottom */}
-                <path d="M 0,280 L 220,125 L 440,280" fill="none" stroke="#A7AD91" strokeWidth="1" strokeOpacity="0.4" />
+                {/* Hairline seam */}
+                <polyline points="0,100 50,42 100,100" fill="none" stroke="#A7AD91" strokeWidth="0.5" strokeOpacity="0.4" />
               </svg>
             </div>
 
-            {/* 4. Top Flap with 3D Flip Open (SVG Triangle with Wax Seal) */}
+            {/* 4. Top Flap with 3D Flip Open (Symmetrical triangle with Real Wax Seal & Flower Twig) */}
             <div
-              className={`absolute top-0 left-0 right-0 h-[60%] transition-transform duration-700 ease-in-out preserve-3d cursor-pointer ${
+              className={`absolute top-0 left-0 right-0 h-[58%] transition-transform duration-700 ease-in-out preserve-3d cursor-pointer ${
                 isOpen 
                   ? '-rotate-x-180 z-0 pointer-events-none' 
                   : 'rotate-x-0 z-40'
               }`}
-              style={{ transformOrigin: 'top' }}
+              style={{ transformOrigin: 'top center' }}
               onClick={handleTriggerOpen}
             >
+              {/* Triangular Flap Body */}
               <svg 
-                viewBox="0 0 440 170" 
+                viewBox="0 0 100 100" 
+                preserveAspectRatio="none" 
                 className="w-full h-full drop-shadow-lg"
-                preserveAspectRatio="none"
               >
                 <defs>
-                  <linearGradient id="topFlapGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-                    <stop offset="0%" stopColor="#F2EAE1" />
+                  <linearGradient id="topFlapPureGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stopColor="#F4EDE4" />
                     <stop offset="100%" stopColor="#DFD5C8" />
                   </linearGradient>
                 </defs>
-                {/* Triangular top flap pointing downwards */}
-                <path 
-                  d="M 0,0 L 220,165 L 440,0 Z" 
-                  fill="url(#topFlapGrad)" 
+                {/* Triangular top flap pointing downwards to exact (50, 100) */}
+                <polygon 
+                  points="0,0 50,100 100,0" 
+                  fill="url(#topFlapPureGrad)" 
                   stroke="#BAAF9F" 
-                  strokeWidth="0.75" 
+                  strokeWidth="0.4" 
                 />
-                {/* Elegant inner hairline border */}
-                <path 
-                  d="M 16,3 L 220,155 L 424,3" 
+                {/* Elegant inner dashed hairline */}
+                <polyline 
+                  points="4,2 50,94 96,2" 
                   fill="none" 
                   stroke="#873442" 
-                  strokeWidth="0.75" 
-                  strokeOpacity="0.3" 
-                  strokeDasharray="4 2"
+                  strokeWidth="0.4" 
+                  strokeOpacity="0.35" 
+                  strokeDasharray="2 1.5"
                 />
               </svg>
 
-              {/* Burgundy Wax Seal - Fixed at the vertex of the flap */}
+              {/* REAL ORGANIC WAX SEAL WITH DELICATE BOTANICAL FLOWER SPRIG */}
+              {/* Perfectly centered on the triangle tip: left: 50%, top: 100% */}
               <div 
-                className={`absolute left-1/2 -translate-x-1/2 -bottom-6 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-[#873442] via-[#6B2431] to-[#4A151F] border-2 border-[#E9DCD2] shadow-2xl flex items-center justify-center transition-transform ${
+                className={`absolute left-1/2 top-full -translate-x-1/2 -translate-y-1/2 flex items-center justify-center transition-all duration-300 pointer-events-auto ${
                   !isOpen ? 'wax-seal-pulse hover:scale-105' : 'opacity-0 scale-75'
                 }`}
+                style={{ width: '110px', height: '110px' }}
+                title="Chạm để mở thiệp cưới"
               >
-                {/* 3D Wax Rim & Golden Emboss */}
-                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full border border-[#FFFDF8]/30 flex items-center justify-center">
-                  <span className="text-[#FFFDF8] font-serif text-2xl sm:text-3xl select-none drop-shadow">
+                {/* Delicate Dried Flower / Botanical Twig Sprig (Nhành hoa/lá nhỏ kẹp dưới sáp thật) */}
+                <svg 
+                  viewBox="0 0 100 100" 
+                  className="absolute inset-0 w-full h-full pointer-events-none z-0 transform -rotate-12 filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)]"
+                >
+                  {/* Stem */}
+                  <path 
+                    d="M 18,88 Q 42,52 74,12" 
+                    stroke="#6D5E4A" 
+                    strokeWidth="1.6" 
+                    strokeLinecap="round" 
+                    fill="none" 
+                  />
+                  {/* Side branch */}
+                  <path 
+                    d="M 40,55 Q 26,45 20,38" 
+                    stroke="#6D5E4A" 
+                    strokeWidth="1.2" 
+                    strokeLinecap="round" 
+                    fill="none" 
+                  />
+                  <path 
+                    d="M 54,36 Q 66,28 72,20" 
+                    stroke="#6D5E4A" 
+                    strokeWidth="1.2" 
+                    strokeLinecap="round" 
+                    fill="none" 
+                  />
+
+                  {/* Eucalyptus / Olive Leaves (Xanh rêu olive) */}
+                  <path d="M 38,58 Q 24,56 26,46 Q 36,48 38,58 Z" fill="#5F7354" />
+                  <path d="M 45,48 Q 58,40 60,48 Q 52,56 45,48 Z" fill="#758B68" />
+                  <path d="M 56,33 Q 48,22 54,16 Q 62,24 56,33 Z" fill="#5F7354" />
+
+                  {/* Delicate white dried baby's breath blossoms (Hoa baby nhỏ trắng kem) */}
+                  <circle cx="18" cy="36" r="3.2" fill="#FFFDF8" stroke="#D1C4B0" strokeWidth="0.5" />
+                  <circle cx="19" cy="35" r="1.5" fill="#F4E8D6" />
+                  
+                  <circle cx="28" cy="42" r="2.6" fill="#FFFDF8" stroke="#D1C4B0" strokeWidth="0.5" />
+                  
+                  <circle cx="74" cy="18" r="3.2" fill="#FFFDF8" stroke="#D1C4B0" strokeWidth="0.5" />
+                  <circle cx="75" cy="17" r="1.5" fill="#F4E8D6" />
+
+                  <circle cx="68" cy="10" r="2.8" fill="#FFFDF8" stroke="#D1C4B0" strokeWidth="0.5" />
+                  <circle cx="78" cy="25" r="2.4" fill="#FAF6EE" stroke="#D1C4B0" strokeWidth="0.5" />
+                </svg>
+
+                {/* Real Organic Wax Seal Puddle (Sáp thật dập nổi lượn sóng) */}
+                <svg 
+                  viewBox="0 0 100 100" 
+                  className="w-16 h-16 sm:w-20 sm:h-20 relative z-10 filter drop-shadow-[0_8px_16px_rgba(75,15,25,0.55)] cursor-pointer"
+                >
+                  <defs>
+                    {/* Rich Burgundy Wax Gradient */}
+                    <radialGradient id="realWaxGrad" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stopColor="#A6263B" />
+                      <stop offset="30%" stopColor="#871A2C" />
+                      <stop offset="65%" stopColor="#63101E" />
+                      <stop offset="100%" stopColor="#400812" />
+                    </radialGradient>
+                    
+                    {/* Inner Pressed Basin */}
+                    <radialGradient id="basinGrad" cx="45%" cy="45%" r="55%">
+                      <stop offset="0%" stopColor="#590C19" />
+                      <stop offset="65%" stopColor="#751626" />
+                      <stop offset="100%" stopColor="#3D0610" />
+                    </radialGradient>
+                    
+                    {/* Gold Engraved Stamp Character */}
+                    <linearGradient id="goldTextGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#FFF2BF" />
+                      <stop offset="45%" stopColor="#DEAC42" />
+                      <stop offset="100%" stopColor="#FFECA8" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* Organic Melted Wax Outer Rim (Wavy natural melted puddle) */}
+                  <path 
+                    d="M 50,6 
+                       C 64,5 74,13 82,20 
+                       C 91,28 97,38 96,50 
+                       C 95,64 88,74 81,83 
+                       C 72,92 59,96 47,95 
+                       C 33,94 22,89 14,79 
+                       C 6,68 4,55 7,42 
+                       C 10,29 19,17 30,11 
+                       C 39,6 44,6 50,6 Z" 
+                    fill="url(#realWaxGrad)" 
+                  />
+
+                  {/* 3D Wax Ridge Highlight */}
+                  <path 
+                    d="M 28,15 C 38,9 52,9 66,13 C 76,17 84,26 88,36" 
+                    fill="none" 
+                    stroke="#FF8A9C" 
+                    strokeWidth="2" 
+                    strokeLinecap="round" 
+                    strokeOpacity="0.45" 
+                  />
+
+                  {/* Pressed Inner Stamp Basin */}
+                  <circle cx="50" cy="51" r="27" fill="url(#basinGrad)" stroke="#30040B" strokeWidth="1.2" />
+                  <circle cx="50" cy="51" r="26" fill="none" stroke="#A8283D" strokeWidth="0.8" strokeOpacity="0.5" />
+
+                  {/* Golden Embossed '囍' Double Happiness Character */}
+                  <text 
+                    x="50" 
+                    y="59" 
+                    textAnchor="middle" 
+                    fontFamily="'Playfair Display', 'Times New Roman', serif" 
+                    fontSize="25" 
+                    fontWeight="bold" 
+                    fill="url(#goldTextGrad)" 
+                    style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.85))' }}
+                  >
                     囍
-                  </span>
-                </div>
+                  </text>
+                </svg>
+
               </div>
             </div>
 
@@ -291,7 +402,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
           ) : (
             <button
               onClick={handleFinalEnter}
-              className={`flex items-center gap-2.5 px-8 sm:px-10 py-3.5 rounded-full bg-gradient-to-r from-[#873442] to-[#682430] hover:from-[#762C39] hover:to-[#571B25] text-white text-xs sm:text-sm font-serif uppercase tracking-widest font-semibold shadow-2xl border border-[#E9DCD2]/50 transition-all transform hover:scale-105 active:scale-95 animate-bounce`}
+              className="flex items-center gap-2.5 px-8 sm:px-10 py-3.5 rounded-full bg-gradient-to-r from-[#873442] to-[#682430] hover:from-[#762C39] hover:to-[#571B25] text-white text-xs sm:text-sm font-serif uppercase tracking-widest font-semibold shadow-2xl border border-[#E9DCD2]/50 transition-all transform hover:scale-105 active:scale-95 animate-bounce"
             >
               <span>Bước Vào Lễ Đường</span>
               <ChevronRight className="w-4 h-4" />

@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
         </p>
 
         <p className="text-xs sm:text-sm text-[#FFFDF8]/85 max-w-sm mx-auto leading-relaxed italic pt-2">
-          Cảm ơn quý khách đã luôn yêu thương, đồng hành và là một phần đặc biệt trong ngày trọng đại của chúng em!
+          Cảm ơn quý khách đã luôn yêu thương, đồng hành và là một phần đặc biệt trong ngày trọng đại của đôi trẻ!
         </p>
 
         <div className="flex items-center justify-center gap-2 text-[#E9DCD2] text-xs pt-2">
