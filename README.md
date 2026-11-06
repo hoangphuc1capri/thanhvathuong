@@ -21,8 +21,8 @@ Trang thiệp mời được tách riêng hoàn toàn, không gộp chung và kh
 ### 2. 🤵 Dạng Thiệp Nhà Trai (Lễ Thành Hôn - Khánh Hòa)
 * **Đường dẫn xem:** `/nha-trai` (hoặc `?side=groom` hoặc link riêng của khách Nhà Trai).
 * **Đại diện:** Thân phụ **Võ Minh Tâm** & Thân mẫu **Lữ Thị Vân**.
-* **Thời gian:** 11h30 - Chủ Nhật, Ngày 13/12/2026.
-* **Địa điểm:** Tư Gia Nhà Trai - Thôn Lâm Phú, Xã Lâm Sơn, Tỉnh Khánh Hòa.
+* **Thời gian:** 11h00 - Chủ Nhật, Ngày 13/12/2026.
+* **Địa điểm:** Tư Gia Nhà Trai - Thôn Tân Bình, Xã Lâm Sơn, Tỉnh Khánh Hòa.
 * **Người liên hệ:** Chị Trâm - `0961561928` (có nút gọi ngay).
 * **Bản đồ Google Maps & Thêm vào lịch:** Dẫn đường đến Tư Gia Nhà Trai.
 * **Đếm ngược:** Đếm ngược đến ngày 13/12/2026.

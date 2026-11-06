@@ -9,7 +9,7 @@ export const weddingData = {
       parents: {
         father: 'Võ Minh Tâm',
         mother: 'Lữ Thị Vân',
-        address: 'Xã Lâm Sơn, Tỉnh Khánh Hòa'
+        address: 'Thôn Tân Bình, Xã Lâm Sơn, Tỉnh Khánh Hòa'
       },
       avatar: '/photos/chure.jpg',
       bankAccount: {
@@ -66,20 +66,20 @@ export const weddingData = {
       side: 'groom',
       title: 'Lễ Thành Hôn & Tiệc Cưới',
       hostTitle: 'TIỆC MỪNG NHÀ TRAI',
-      time: '11h30',
+      time: '11h00',
       dayOfWeek: 'Chủ Nhật',
       date: '13',
       month: '12',
       year: '2026',
-      fullDateStr: '11:30 - Chủ Nhật, 13 Tháng 12, 2026',
-      timestamp: '2026-12-13T11:30:00+07:00',
+      fullDateStr: '11:00 - Chủ Nhật, 13 Tháng 12, 2026',
+      timestamp: '2026-12-13T11:00:00+07:00',
       venueName: 'Tư Gia Nhà Trai',
-      address: 'Thôn Lâm Phú, Xã Lâm Sơn, Tỉnh Khánh Hòa',
+      address: 'Thôn Tân Bình, Xã Lâm Sơn, Tỉnh Khánh Hòa',
       googleMapsUrl: "https://www.google.com/maps/place/11%C2%B048'36.3%22N+108%C2%B043'37.0%22E/@11.8100936,108.7269332,21z/data=!4m4!3m3!8m2!3d11.8100936!4d108.7269332",
       contactPerson: 'Chị Trâm (Đại diện Nhà Trai)',
       contactPhone: '0961561928',
       parkingNote: 'Khuôn viên tư gia có bãi đỗ xe máy và xe ô tô rộng rãi, có người hướng dẫn và sắp xếp xe chu đáo.',
-      directionsNote: 'Vị trí tại Thôn Lâm Phú, Xã Lâm Sơn. Quý khách có thể bấm nút Xem Bản Đồ / Chỉ Đường để dẫn đường chính xác.',
+      directionsNote: 'Vị trí tại Thôn Tân Bình, Xã Lâm Sơn. Quý khách có thể bấm nút Xem Bản Đồ / Chỉ Đường để dẫn đường chính xác.',
       image: '/photos/T_495.jpg'
     } as EventInfo
   },

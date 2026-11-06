@@ -169,7 +169,7 @@ export const EnvelopeModal: React.FC<EnvelopeModalProps> = ({
                 {/* Event Time & Venue */}
                 <div className="pt-1">
                   <p className="text-[10px] sm:text-[11px] font-serif font-semibold text-[#332D2A] uppercase tracking-wider">
-                    {isBride ? '11:30 • Thứ Bảy, 12 Tháng 12 Năm 2026' : '11:30 • Chủ Nhật, 13 Tháng 12 Năm 2026'}
+                    {isBride ? '11:30 • Thứ Bảy, 12 Tháng 12 Năm 2026' : '11:00 • Chủ Nhật, 13 Tháng 12 Năm 2026'}
                   </p>
                   <p className="text-[9px] sm:text-[10px] font-serif italic text-[#596B4F] mt-0.5">
                     {isBride ? '✦ Tư Gia Nhà Gái — Tà Hine, Lâm Đồng ✦' : '✦ Tư Gia Nhà Trai — Lâm Sơn, Khánh Hòa ✦'}

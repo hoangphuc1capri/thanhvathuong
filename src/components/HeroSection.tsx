@@ -13,7 +13,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   side
 }) => {
   const isBride = side === 'bride';
-  const targetDateStr = isBride ? '2026-12-12T11:30:00' : '2026-12-13T11:30:00';
+  const targetDateStr = isBride ? '2026-12-12T11:30:00' : '2026-12-13T11:00:00';
 
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
@@ -141,7 +141,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
             <div className="absolute bottom-4 left-0 right-0 text-center">
               <span className="font-cursive text-2xl sm:text-3xl text-[#FFFDF8] drop-shadow">
-                Thanh & Thương
+                Thanh <br></br> Thương
               </span>
             </div>
           </div>
