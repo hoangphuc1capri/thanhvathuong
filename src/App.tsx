@@ -139,26 +139,26 @@ export const App: React.FC = () => {
       )}
 
       {/* Header: Nền Trắng kem (#FFFDF8), tên cô dâu chú rể màu Burgundy (#873442) */}
-      <header className="sticky top-0 z-30 bg-[#FFFDF8]/95 backdrop-blur-md border-b border-[#A7AD91]/40 px-4 py-3 shadow-sm">
-        <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-[#873442] font-serif text-lg">囍</span>
-            <span className="font-serif text-[#873442] text-sm sm:text-base tracking-widest uppercase font-semibold">
+      <header className="sticky top-0 z-30 bg-[#FFFDF8]/95 backdrop-blur-md border-b border-[#A7AD91]/40 px-3 sm:px-4 py-3 shadow-sm">
+        <div className="max-w-4xl mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <span className="text-[#873442] font-serif text-base sm:text-lg shrink-0">囍</span>
+            <span className="font-serif text-[#873442] text-[11px] sm:text-base tracking-normal sm:tracking-widest uppercase font-semibold whitespace-nowrap truncate">
               Văn Thanh & Hoài Thương
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={() => setIsEnvelopeOpen(false)}
-              className="px-3 py-1 rounded-full bg-[#E9DCD2]/70 text-[#596B4F] text-[11px] font-serif tracking-wider uppercase border border-[#A7AD91]/50 flex items-center gap-1 hover:bg-[#E9DCD2] transition-colors"
+              className="px-2 sm:px-3 py-1 rounded-full bg-[#E9DCD2]/70 text-[#596B4F] text-[11px] font-serif tracking-wider uppercase border border-[#A7AD91]/50 flex items-center gap-1 hover:bg-[#E9DCD2] transition-colors shrink-0"
               title="Xem lại phong bì thiệp"
             >
               <Mail className="w-3.5 h-3.5 text-[#596B4F]" />
-              <span className="hidden sm:inline">Mở Lại Thiệp</span>
+              <span className="hidden sm:inline whitespace-nowrap">Mở Lại Thiệp</span>
             </button>
 
-            <span className="px-3 py-1 rounded-full text-[11px] font-serif tracking-wider uppercase font-semibold bg-[#596B4F] text-[#FFFDF8]">
+            <span className="px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-serif tracking-wider uppercase font-semibold bg-[#596B4F] text-[#FFFDF8] whitespace-nowrap shrink-0">
               {isBride ? 'Tiệc Nhà Gái' : 'Tiệc Nhà Trai'}
             </span>
           </div>
