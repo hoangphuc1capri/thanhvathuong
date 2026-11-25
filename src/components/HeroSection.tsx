@@ -163,7 +163,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {guestName}
           </h2>
           <p className="text-xs text-[#332D2A]/80 font-serif italic leading-relaxed">
-            Đến tham dự buổi tiệc thân mật chung vui cùng gia đình chúng em trong ngày trọng đại nhất cuộc đời!
+            Đến tham dự buổi tiệc thân mật chung vui cùng cô dâu Hoài Thương và chú rể Văn Thanh trong ngày trọng đại nhất cuộc đời!
           </p>
         </div>
       )}
